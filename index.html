@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WildStep — Privacy Policy &amp; Support | 隐私政策与技术支持</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1c1e21;
+      --muted: #525860;
+      --border: #e1e4e8;
+      --card: #f6f8fa;
+      --accent: #0f62fe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --text: #e6edf3;
+        --muted: #9da7b3;
+        --border: #30363d;
+        --card: #161b22;
+        --accent: #58a6ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 2rem 0 0.6rem;
+    }
+    p, li {
+      font-size: 1rem;
+    }
+    .highlight {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    body[data-lang="en"] .zh { display: none; }
+    body[data-lang="zh"] .en { display: none; }
+    body[data-lang="both"] .zh {
+      margin-top: 0.35rem;
+    }
+    .support-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <main>
+    <header>
+      <div>
+        <h1 class="en">WildStep Privacy Policy &amp; Support</h1>
+        <h1 class="zh">WildStep 隐私政策与技术支持</h1>
+        <p class="subtitle en">Effective Date: December 15, 2026 &middot; Independent iOS Application</p>
+        <p class="subtitle zh">生效日期：2026 年 12 月 15 日 &middot; 独立 iOS 应用</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en">English</button>
+        <button type="button" data-set-lang="zh">简体中文</button>
+        <button type="button" data-set-lang="both" class="active">双语</button>
+      </div>
+    </header>
+
+    <div class="highlight">
+      <div class="en">
+        <strong>Summary:</strong> WildStep does not operate external backend servers. Your Apple Health data stays strictly on your device, and your game progress is stored locally and synced privately through Apple iCloud.
+      </div>
+      <div class="zh">
+        <strong>摘要：</strong> WildStep 不设任何外部后端服务器。您的 Apple 健康数据仅保留在本地设备中，游戏进度存储在本地，并通过您个人的 Apple iCloud 私有同步。
+      </div>
+    </div>
+
+    <section>
+      <h2 class="en">1. Apple HealthKit Data</h2>
+      <h2 class="zh">1. Apple HealthKit 健康数据</h2>
+      <p class="en">
+        With your explicit permission, WildStep uses Apple HealthKit on your device to read your daily <strong>step count</strong> and <strong>wheelchair push count</strong>. This data is processed exclusively in local memory on your iPhone to convert real-world movement into in-game exploration and survival energy.
+      </p>
+      <p class="zh">
+        在获得您的明确授权后，WildStep 会在设备本地调用 Apple HealthKit 读取您的每日<strong>步数</strong>与<strong>轮椅推行次数</strong>。这些数据仅在您的 iPhone 本地内存中处理，用于将现实中的日常活动转化为游戏内的探索与生存能量。
+      </p>
+      <ul class="en">
+        <li>Your raw Apple Health data never leaves your device.</li>
+        <li>We do not transmit, store, sell, or share HealthKit data with any external servers, third parties, advertisers, or data brokers.</li>
+        <li>You can revoke HealthKit read access at any time via <em>iOS Settings &gt; Health &gt; Data Access &amp; Devices &gt; WildStep</em>.</li>
+      </ul>
+      <ul class="zh">
+        <li>您的原始 Apple 健康数据永远不会离开您的设备。</li>
+        <li>我们不会向任何外部服务器、第三方、广告商或数据经纪商传输、存储、出售或共享 HealthKit 数据。</li>
+        <li>您可以随时前往 <em>iOS 设置 &gt; 健康 &gt; 数据访问与设备 &gt; WildStep</em> 撤销读取权限。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="en">2. Game Progress, Apple iCloud Sync &amp; Data Deletion</h2>
+      <h2 class="zh">2. 游戏进度、Apple iCloud 同步与数据删除</h2>
+      <p class="en">
+        Your survival progress, camp inventory, and unlocked bushcraft knowledge cards are stored locally on your device and optionally synced across your Apple devices using your private <strong>Apple iCloud (CloudKit)</strong> account. We have no access to your private iCloud container or Apple ID credentials.
+      </p>
+      <p class="zh">
+        您的生存进度、营地物资以及已解锁的荒野知识卡均保存在设备本地，并可通过您个人的 <strong>Apple iCloud（CloudKit）</strong>账户在您的 Apple 设备间同步。开发者无法访问您的私有 iCloud 容器或 Apple ID 凭据。
+      </p>
+      <p class="en"><strong>How to Delete Your Data:</strong> You maintain full control over your game data at all times:</p>
+      <p class="zh"><strong>如何删除您的数据：</strong> 您始终对自己的游戏数据拥有完全控制权：</p>
+      <ul class="en">
+        <li><strong>Local Data:</strong> Uninstalling WildStep from your iPhone permanently removes all locally stored game data.</li>
+        <li><strong>iCloud Sync Data:</strong> To delete your synced cloud save, go to <em>iOS Settings &gt; [Your Name] &gt; iCloud &gt; Manage Account Storage &gt; WildStep</em> and select <em>Delete Data</em>.</li>
+      </ul>
+      <ul class="zh">
+        <li><strong>本地数据：</strong> 从您的 iPhone 卸载 WildStep 即可永久删除所有本地保存的游戏数据。</li>
+        <li><strong>iCloud 同步数据：</strong> 如需删除云端同步存档，请前往 <em>iOS 设置 &gt; [您的姓名] &gt; iCloud &gt; 管理账户储存空间 &gt; WildStep</em>，选择<em>删除数据</em>。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="en">3. Optional Friends &amp; Progress Sharing</h2>
+      <h2 class="zh">3. 可选的好友与进度分享功能</h2>
+      <p class="en">
+        If you choose to use the optional Friends feature, only the display name and high-level survival progress (such as current survival day or milestone status) that you opt to share are synced via Apple CloudKit so connected friends can follow your 30-day journey. Raw Apple HealthKit data is never shared with friends. You may remove friends or stop sharing progress at any time within the app.
+      </p>
+      <p class="zh">
+        如果您选择使用可选的好友功能，系统仅会通过 Apple CloudKit 同步您主动选择分享的昵称和概要生存进度（例如当前生存天数或里程碑状态），以便已添加的好友查看您的 30 天极地旅程。原始 Apple HealthKit 数据绝不会分享给好友。您可以随时在应用内移除好友或停止分享进度。
+      </p>
+    </section>
+
+    <section>
+      <h2 class="en">4. No Ads, Analytics, or Cross-App Tracking</h2>
+      <h2 class="zh">4. 无广告、无统计分析或跨应用追踪</h2>
+      <p class="en">
+        WildStep contains zero third-party advertising SDKs, behavioral analytics trackers, or cross-app tracking identifiers. We do not profile users or monetize personal information.
+      </p>
+      <p class="zh">
+        WildStep 不包含任何第三方广告 SDK、行为分析统计代码或跨应用追踪标识符。我们不会对用户进行画像，也不会通过个人信息变现。
+      </p>
+    </section>
+
+    <section>
+      <h2 class="en">5. In-App Purchases</h2>
+      <h2 class="zh">5. 应用内购买</h2>
+      <p class="en">
+        Any optional in-app purchases are processed securely by Apple through the App Store. WildStep never receives or stores your payment card or billing details.
+      </p>
+      <p class="zh">
+        所有可选的应用内购买均由 Apple 通过 App Store 安全处理。WildStep 绝不会接收或存储您的银行卡或账单信息。
+      </p>
+    </section>
+
+    <section>
+      <h2 class="en">6. Children&rsquo;s Privacy</h2>
+      <h2 class="zh">6. 儿童隐私保护</h2>
+      <p class="en">
+        Because WildStep operates without external developer servers, we do not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
+      </p>
+      <p class="zh">
+        由于 WildStep 不依赖外部开发者服务器运行，我们不会主动收集 13 周岁以下儿童（或您所在司法管辖区规定的数字同意年龄以下未成年人）的任何个人信息。
+      </p>
+    </section>
+
+    <section>
+      <h2 class="en">7. Changes to This Policy</h2>
+      <h2 class="zh">7. 本政策的更新</h2>
+      <p class="en">
+        If future updates introduce optional features that affect data handling, this page will be updated with a revised effective date prior to release.
+      </p>
+      <p class="zh">
+        如果未来的版本更新引入了会影响数据处理方式的可选功能，我们将在发布前更新本页面并标注新的生效日期。
+      </p>
+    </section>
+
+    <section id="support">
+      <h2 class="en">8. Contact &amp; App Support</h2>
+      <h2 class="zh">8. 联系我们与技术支持</h2>
+      <p class="en">
+        For privacy inquiries, feedback, or technical support with WildStep, please contact the developer directly. Common troubleshooting tips (HealthKit step sync, iCloud restore, and In-App Purchase restoration) are also listed below.
+      </p>
+      <p class="zh">
+        如果您对 WildStep 有任何隐私疑问、产品建议或技术支持需求，欢迎直接联系开发者。下方也附带常见问题的排查说明（HealthKit 步数同步、iCloud 存档恢复与内购恢复）。
+      </p>
+      <div class="support-card">
+        <p style="margin-top: 0;">
+          <strong class="en">Support Email:</strong>
+          <strong class="zh">支持邮箱：</strong>
+          <a href="mailto:maybe8209@gmail.com">maybe8209@gmail.com</a>
+        </p>
+        <ul class="en" style="margin-bottom: 0;">
+          <li><strong>Steps Not Syncing:</strong> Open <em>iOS Settings &gt; Health &gt; Data Access &amp; Devices &gt; WildStep</em> and ensure Step Count / Wheelchair Push permissions are turned on.</li>
+          <li><strong>Restore Purchases:</strong> Open <em>Camp &gt; Store &amp; Wardrobe</em> in the app and tap <em>Restore Purchases</em> while signed into the same Apple ID.</li>
+          <li><strong>Bug Reports:</strong> Please include your iPhone model, iOS version, and a brief description of what happened.</li>
+        </ul>
+        <ul class="zh" style="margin-bottom: 0;">
+          <li><strong>步数未同步：</strong> 请前往 <em>iOS 设置 &gt; 健康 &gt; 数据访问与设备 &gt; WildStep</em>，确认已开启“步数”或“轮椅推行”读取权限。</li>
+          <li><strong>恢复已购主题包：</strong> 请登录购买时使用的 Apple ID，在应用内打开<em>营地 &gt; 营地商店</em>并点击<em>恢复购买</em>。</li>
+          <li><strong>问题反馈：</strong> 发送邮件时请附上您的 iPhone 型号、iOS 系统版本以及问题简要描述，以便快速定位。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span class="en">&copy; 2026 WildStep. Built independently in Montr&eacute;al, Qu&eacute;bec, Canada.</span>
+      <span class="zh">&copy; 2026 WildStep · 独立开发于加拿大魁北克蒙特利尔。</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-set-lang]');
+      function applyLang(lang) {
+        document.body.setAttribute('data-lang', lang);
+        buttons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-set-lang'));
+        });
+      });
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'en' || qLang === 'zh' || qLang === 'both') {
+        applyLang(qLang);
+      }
+    })();
+  </script>
+</body>
+</html>
