@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WildStep : Move &amp; Survive — Jeu de survie polaire de 30 jours sur iOS</title>
+  <meta name="description" content="Transformez vos pas quotidiens ou vos poussées en fauteuil roulant en une survie polaire réaliste et apaisante de 30 jours sur iOS. Rituels à zéro pas, 100 % privé, sans pub." />
+  <link rel="canonical" href="https://pauline-zhang-star.github.io/wildstep-support/fr/" />
+
+  <!-- Hreflang for EN / FR / ZH SEO -->
+  <link rel="alternate" hreflang="en" href="https://pauline-zhang-star.github.io/wildstep-support/" />
+  <link rel="alternate" hreflang="fr" href="https://pauline-zhang-star.github.io/wildstep-support/fr/" />
+  <link rel="alternate" hreflang="zh" href="https://pauline-zhang-star.github.io/wildstep-support/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://pauline-zhang-star.github.io/wildstep-support/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WildStep : Move &amp; Survive — Survie polaire par pas et fauteuil roulant" />
+  <meta property="og:description" content="Un jeu de stratégie et de survie subarctique de 30 jours alimenté par vos pas ou poussées en fauteuil roulant via Apple HealthKit. 100 % privé, hors ligne, sans publicité." />
+  <meta property="og:url" content="https://pauline-zhang-star.github.io/wildstep-support/fr/" />
+  <meta property="og:image" content="https://pauline-zhang-star.github.io/wildstep-support/assets/camp.png" />
+
+  <!-- Schema.org JSON-LD: SoftwareApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "WildStep: Move & Survive",
+        "operatingSystem": "iOS",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Strategy, Health & Fitness",
+        "url": "https://pauline-zhang-star.github.io/wildstep-support/fr/",
+        "downloadUrl": "https://apps.apple.com/app/id6844812600",
+        "inLanguage": ["fr", "en", "zh"],
+        "description": "WildStep: Move & Survive est un jeu de stratégie de survie polaire de 30 jours sur iOS alimenté par vos pas quotidiens ou vos poussées en fauteuil roulant via Apple HealthKit. Il inclut des rituels de camp à zéro pas pour les jours de repos, 12 fiches de survie illustrées, zéro publicité et une confidentialité 100 % locale.",
+        "featureList": [
+          "Prise en charge double Apple HealthKit : pas de marche et poussées en fauteuil roulant",
+          "Stratégie de survie polaire de 30 jours (calories, hydratation, météo, abri)",
+          "Rituels de camp à zéro pas pour les jours de repos et de récupération",
+          "12 fiches illustrées de savoirs de survie en nature",
+          "Confidentialité 100 % locale avec synchronisation iCloud privée, sans pub, sans compte"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CAD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "WildStep prend-il en charge les utilisateurs en fauteuil roulant ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. WildStep lit nativement les pas quotidiens et les poussées en fauteuil roulant via Apple HealthKit, convertissant les deux modes de déplacement de manière égale en énergie d'exploration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que se passe-t-il les jours de repos avec zéro pas ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WildStep propose des rituels de camp calmes à zéro pas afin que vous ne soyez jamais bloqué ou pénalisé les jours de récupération. Vous pouvez entretenir votre camp, organiser votre matériel et poursuivre votre expédition sans pression de série."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "WildStep collecte-t-il mes données Apple Santé ou affiche-t-il des publicités ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non. WildStep fonctionne 100 % en local. Vos données Apple HealthKit sont lues uniquement sur votre iPhone et ne quittent jamais votre appareil. Il n'y a aucune publicité, aucun suivi tiers et aucun compte requis. Votre progression se synchronise en privé via votre compte iCloud personnel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #141b24;
+      --border: #253244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .lang-nav a { margin-left: 14px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+    .hero { padding: 64px 0 48px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.2; margin-bottom: 18px; }
+    .hero p { max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 1.1rem; }
+    .cta-btn {
+      display: inline-block; background: var(--accent); color: #0b0f14;
+      font-weight: 700; padding: 14px 28px; border-radius: 10px; font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); text-decoration: none; }
+    .badges { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+    .section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.6rem; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      padding: 36px 0; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">WildStep : Move &amp; Survive</div>
+      <nav class="lang-nav" aria-label="Langue">
+        <a href="../">EN</a>
+        <a href="./" class="active">FR</a>
+        <a href="../zh/">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Vos mouvements quotidiens sont votre ligne de vie dans le Grand Nord.</h1>
+        <p>
+          <strong>WildStep : Move &amp; Survive</strong> est un jeu de survie subarctique réaliste et apaisant de 30 jours sur iOS. Alimenté par vos pas quotidiens ou vos poussées en fauteuil roulant via Apple HealthKit — avec des rituels de camp à zéro pas pour les jours de repos, sans publicité et 100 % privé.
+        </p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">
+          Télécharger sur l’App Store (iOS)
+        </a>
+        <div class="badges">iOS • Apple HealthKit • Hors ligne • English / Français / 中文</div>
+      </section>
+
+      <section class="section">
+        <h2>Pourquoi choisir WildStep</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Pas et poussées en fauteuil</h3>
+            <p>L’intégration native d’Apple HealthKit convertit de manière égale vos pas quotidiens ou vos poussées en fauteuil roulant en énergie d’exploration.</p>
+          </div>
+          <div class="card">
+            <h3>Survie polaire sur 30 jours</h3>
+            <p>Cueillez, pêchez en rivière glacée, coupez du bois, bâtissez un abri et gérez vos calories ainsi que votre hydratation face aux tempêtes.</p>
+          </div>
+          <div class="card">
+            <h3>Rituels de camp à zéro pas</h3>
+            <p>Les jours de repos comptent. Entretenez le feu, organisez votre matériel et débloquez 12 fiches illustrées de survie sans pression de série.</p>
+          </div>
+          <div class="card">
+            <h3>Confidentialité 100 % locale</h3>
+            <p>Aucun serveur externe, aucun compte, aucune publicité ni pistage. Vos données HealthKit restent sur votre iPhone avec synchronisation iCloud privée.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Pour qui WildStep est-il conçu ?</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Celles et ceux las des séries stressantes</h3>
+            <p>Contrairement aux classements bruyants, WildStep valorise votre rythme réel et vous laisse récupérer les jours de fatigue.</p>
+          </div>
+          <div class="card">
+            <h3>Amateurs de survie réaliste en nature</h3>
+            <p>Inspiré par l’endurance réelle en milieu sauvage, chaque calorie, goutte d’eau et changement météo compte pendant 30 jours.</p>
+          </div>
+          <div class="card">
+            <h3>Utilisateurs en fauteuil et soucieux de leur vie privée</h3>
+            <p>Pensé dès le départ pour être inclusif envers les déplacements en fauteuil roulant et totalement exempt de collecte de données.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Questions fréquentes</h2>
+        <div class="faq-item">
+          <h3>WildStep prend-il en charge les utilisateurs en fauteuil roulant ?</h3>
+          <p>Oui. WildStep lit nativement vos pas de marche et vos poussées en fauteuil roulant via Apple HealthKit, en les convertissant de façon égale en énergie d’exploration.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Que se passe-t-il les jours de repos avec zéro pas ?</h3>
+          <p>WildStep inclut des rituels de camp calmes à zéro pas afin que vous ne soyez jamais bloqué ou pénalisé les jours de récupération. Vous pouvez entretenir votre camp et rester connecté à votre aventure.</p>
+        </div>
+        <div class="faq-item">
+          <h3>WildStep collecte-t-il mes données HealthKit ou affiche-t-il des publicités ?</h3>
+          <p>Non. Vos données Apple HealthKit sont lues strictement sur votre appareil et ne sont jamais envoyées vers un serveur. Aucune publicité, aucun traceur, aucun compte requis.</p>
+        </div>
+      </section>
+
+      <section class="section" id="support">
+        <h2>Assistance</h2>
+        <p style="color: var(--muted);">
+          Besoin d’aide avec les autorisations HealthKit, la synchronisation iCloud ou envie de partager un retour sur WildStep ? Écrivez-nous à tout moment :
+          <a href="mailto:support@wildstep.app">support@wildstep.app</a>.
+        </p>
+      </section>
+
+      <section class="section" id="privacy">
+        <h2>Politique de confidentialité</h2>
+        <p style="color: var(--muted);">
+          <strong>Aucune donnée collectée :</strong> WildStep : Move &amp; Survive ne collecte, ne stocke ni ne transmet aucune donnée personnelle ou de santé vers des serveurs externes. Les données Apple HealthKit (pas et poussées en fauteuil roulant) sont lues localement sur votre appareil uniquement pour alimenter le jeu. Votre progression est stockée localement et synchronisée en option via votre compte Apple iCloud personnel.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 WildStep: Move &amp; Survive. Tous droits réservés. | <a href="../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>
