@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WildStep: Move &amp; Survive — 30 天极地荒野求生 iOS 步数游戏</title>
+  <meta name="description" content="用每天的步数或轮椅推动，走完一场克制而真实的 30 天极寒荒野求生。支持零步数营地仪式、12 张野外生存知识卡，纯本地隐私，无广告打扰。" />
+  <link rel="canonical" href="https://pauline-zhang-star.github.io/wildstep-support/zh/" />
+
+  <!-- Hreflang for EN / FR / ZH SEO -->
+  <link rel="alternate" hreflang="en" href="https://pauline-zhang-star.github.io/wildstep-support/" />
+  <link rel="alternate" hreflang="fr" href="https://pauline-zhang-star.github.io/wildstep-support/fr/" />
+  <link rel="alternate" hreflang="zh" href="https://pauline-zhang-star.github.io/wildstep-support/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://pauline-zhang-star.github.io/wildstep-support/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WildStep: Move &amp; Survive — 步数与轮椅双轨极地求生游戏" />
+  <meta property="og:description" content="基于 Apple HealthKit 的 30 天极地生存策略游戏，平等支持步行步数与轮椅推动。纯本地隐私、离线可玩、无广告。" />
+  <meta property="og:url" content="https://pauline-zhang-star.github.io/wildstep-support/zh/" />
+  <meta property="og:image" content="https://pauline-zhang-star.github.io/wildstep-support/assets/camp.png" />
+
+  <!-- Schema.org JSON-LD: SoftwareApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "WildStep: Move & Survive",
+        "operatingSystem": "iOS",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Strategy, Health & Fitness",
+        "url": "https://pauline-zhang-star.github.io/wildstep-support/zh/",
+        "downloadUrl": "https://apps.apple.com/app/id6844812600",
+        "inLanguage": ["zh", "en", "fr"],
+        "description": "WildStep: Move & Survive 是一款基于 Apple HealthKit 的 30 天极地荒野求生 iOS 策略游戏，平等支持日常步行步数与轮椅推动计数。内置零步数营地仪式、12 张手绘野外求生知识卡，纯本地隐私，无广告且无需注册账号。",
+        "featureList": [
+          "原生 Apple HealthKit 双轨支持：日常步行步数与轮椅推动计数",
+          "30 天极地荒野生存策略（热量、水分、天气变化、庇护所搭建）",
+          "零步数营地仪式：休息日与恢复期也能安心延续旅程",
+          "12 张插画野外求生知识卡与可分享里程碑卡片",
+          "纯本地隐私架构与私人 iCloud 同步，无广告、无追踪、无需注册"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "WildStep 支持轮椅使用者吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。WildStep 原生接入 Apple HealthKit，平等读取日常步行步数与轮椅推动计数，两种移动方式都会转化为荒野探索能量。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "休息日没有步数（零步数）怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WildStep 专为真实生活节奏设计了安静的零步数营地仪式。在身体需要休养或未出门的日子里，你不会被惩罚或拒之门外，依然可以守望炉火、整理物资，延续 30 天旅程。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "WildStep 会收集我的健康数据或弹出广告吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。WildStep 采用纯本地隐私架构，你的 Apple HealthKit 数据仅在 iPhone 本地读取，绝不上传至任何外部服务器。游戏内无广告、无第三方追踪、无需注册账号，进度仅通过你个人的 iCloud 私密同步。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #141b24;
+      --border: #253244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .lang-nav a { margin-left: 14px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+    .hero { padding: 64px 0 48px; text-align: center; }
+    .hero h1 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); line-height: 1.3; margin-bottom: 18px; }
+    .hero p { max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+    .cta-btn {
+      display: inline-block; background: var(--accent); color: #0b0f14;
+      font-weight: 700; padding: 14px 28px; border-radius: 10px; font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); text-decoration: none; }
+    .badges { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+    .section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.55rem; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      padding: 36px 0; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">WildStep: Move &amp; Survive</div>
+      <nav class="lang-nav" aria-label="语言">
+        <a href="../">EN</a>
+        <a href="../fr/">FR</a>
+        <a href="./" class="active">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>现实里的每一次前行，都是极地荒野中的生命线。</h1>
+        <p>
+          <strong>WildStep: Move &amp; Survive</strong> 是一款克制而真实的 30 天极寒荒野求生 iOS 策略游戏。通过 Apple HealthKit 将每天的步行步数或轮椅推动化作探索能量——内置零步数营地仪式，无广告打扰，纯本地隐私。
+        </p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">
+          前往 App Store 下载 (iOS)
+        </a>
+        <div class="badges">iOS • Apple HealthKit • 离线可玩 • English / Français / 中文</div>
+      </section>
+
+      <section class="section">
+        <h2>为什么选择 WildStep</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>步数与轮椅双轨支持</h3>
+            <p>原生接入 Apple HealthKit，平等支持日常步行步数与轮椅推动计数，两种移动方式同样转化为荒野探索能量。</p>
+          </div>
+          <div class="card">
+            <h3>30 天极地生存策略</h3>
+            <p>在暴风雪来临前采集野外食物、冰河垂钓、收集木柴、搭建庇护所，精细分配每天有限的热量与水分。</p>
+          </div>
+          <div class="card">
+            <h3>零步数营地仪式</h3>
+            <p>休息日同样被善待。未出门的日子里可以守望炉火、整理物资、阅读 12 张插画野外生存知识卡，告别打卡焦虑。</p>
+          </div>
+          <div class="card">
+            <h3>纯本地隐私架构</h3>
+            <p>无外部服务器、无需注册账号、无广告与追踪。HealthKit 数据仅留在你的 iPhone 本地，支持私人 iCloud 同步。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>适合什么样的玩家</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>厌倦打卡焦虑与喧闹榜单的人</h3>
+            <p>没有催促你狂奔的倒计时，尊重真实生活节奏，在低电量休息日也能安心停歇。</p>
+          </div>
+          <div class="card">
+            <h3>喜欢写实荒野求生题材的玩家</h3>
+            <p>灵感源自真实荒野独居体验，在 30 天极寒中，每一份热量、每一滴水与每一次天气骤变都至关重要。</p>
+          </div>
+          <div class="card">
+            <h3>重视隐私与轮椅出行的用户</h3>
+            <p>从设计之初即包容轮椅推动计数，并坚持不收集任何个人与健康数据。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+          <h3>WildStep 支持轮椅使用者吗？</h3>
+          <p>支持。WildStep 原生读取 Apple HealthKit 中的日常步行步数与轮椅推动计数，平等转化为探索点数。</p>
+        </div>
+        <div class="faq-item">
+          <h3>休息日没有步数（零步数）怎么办？</h3>
+          <p>WildStep 内置安静的零步数营地仪式，在身体需要休养或未出门的日子里不会惩罚你，你可以照常整理营地并延续旅程。</p>
+        </div>
+        <div class="faq-item">
+          <h3>WildStep 会收集我的健康数据或弹出广告吗？</h3>
+          <p>不会。你的 Apple HealthKit 数据仅在设备本地读取，绝不上传至任何服务器；无广告、无第三方追踪、无需注册账号。</p>
+        </div>
+      </section>
+
+      <section class="section" id="support">
+        <h2>技术支持</h2>
+        <p style="color: var(--muted);">
+          如果你在使用 HealthKit 授权、iCloud 同步时遇到问题，或有任何关于 WildStep 的建议与反馈，欢迎随时联系：
+          <a href="mailto:support@wildstep.app">support@wildstep.app</a>。
+        </p>
+      </section>
+
+      <section class="section" id="privacy">
+        <h2>隐私政策</h2>
+        <p style="color: var(--muted);">
+          <strong>不收集任何数据：</strong>WildStep: Move &amp; Survive 不会向任何外部服务器收集、存储或传输你的个人或健康数据。Apple HealthKit 数据（步行步数与轮椅推动计数）仅在你的设备本地读取以驱动游戏玩法。游戏进度保存在本地，并可选择通过你个人的 Apple iCloud 账号私密同步。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 WildStep: Move &amp; Survive. 保留所有权利。 | <a href="../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>
