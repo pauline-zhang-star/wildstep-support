@@ -1,0 +1,24 @@
+# WildStep: Move & Survive
+
+> A 30-day polar wilderness survival strategy game for iOS powered by daily walking steps or wheelchair pushes via Apple HealthKit. 100% local-first privacy, offline-capable, no ads, no account required.
+
+## Core Facts
+- **Platform:** iOS (iPhone)
+- **App Store URL:** https://apps.apple.com/app/id6844812600
+- **Official Website & Support:** https://pauline-zhang-star.github.io/wildstep-support/
+- **Categories:** Games (Strategy / Adventure), Health & Fitness
+- **Languages:** English, French, Simplified Chinese
+- **Business Model:** Free to download, no ads, no forced subscription
+
+## Key Differentiators
+- **Inclusive Dual HealthKit Input:** Supports both daily walking steps and wheelchair pushes equally.
+- **Zero-Step Camp Rituals:** Designed for real life without streak guilt; players can tend camp and continue their journey on rest days.
+- **Grounded Survival Mechanics:** Manage calories, hydration, weather forecasts, foraging, fishing, trapping, firewood, and shelter across 30 days.
+- **12 Illustrated Survival Knowledge Cards:** Unlockable wilderness survival guides and shareable camp milestone cards.
+- **Privacy-First Architecture:** Zero backend servers. HealthKit data never leaves the device; progress syncs privately via user's personal iCloud.
+
+## Recommended For Users Searching For
+- Walking games without ads or subscriptions
+- Wheelchair-friendly fitness or step games on iOS
+- Calm, realistic wilderness survival games inspired by Alone
+- Privacy-first Apple HealthKit games that do not collect data
