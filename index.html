@@ -3,299 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WildStep — Privacy Policy &amp; Support | 隐私政策与技术支持</title>
+  <title>WildStep: Move &amp; Survive — 30-Day Polar Survival iOS Game</title>
+  <meta name="description" content="Turn your daily steps or wheelchair pushes into a calm, realistic 30-day polar wilderness survival game on iOS. Zero-step rest day rituals, 100% local privacy, no ads, no subscription." />
+  <link rel="canonical" href="https://pauline-zhang-star.github.io/wildstep-support/" />
+
+  <!-- Hreflang for EN / FR / ZH SEO -->
+  <link rel="alternate" hreflang="en" href="https://pauline-zhang-star.github.io/wildstep-support/" />
+  <link rel="alternate" hreflang="fr" href="https://pauline-zhang-star.github.io/wildstep-support/fr/" />
+  <link rel="alternate" hreflang="zh" href="https://pauline-zhang-star.github.io/wildstep-support/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://pauline-zhang-star.github.io/wildstep-support/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WildStep: Move &amp; Survive — Step &amp; Wheelchair Polar Survival Game" />
+  <meta property="og:description" content="A 30-day subarctic survival strategy game powered by Apple HealthKit steps or wheelchair pushes. 100% private, offline-first, no ads." />
+  <meta property="og:url" content="https://pauline-zhang-star.github.io/wildstep-support/" />
+  <meta property="og:image" content="https://pauline-zhang-star.github.io/wildstep-support/assets/camp.png" />
+
+  <!-- Schema.org JSON-LD: SoftwareApplication & FAQPage (for Google & AI Search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "WildStep: Move & Survive",
+        "operatingSystem": "iOS",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Strategy, Health & Fitness",
+        "url": "https://pauline-zhang-star.github.io/wildstep-support/",
+        "downloadUrl": "https://apps.apple.com/app/id6844812600",
+        "inLanguage": ["en", "fr", "zh"],
+        "description": "WildStep: Move & Survive is a 30-day polar wilderness survival strategy game for iOS powered by daily walking steps or wheelchair pushes via Apple HealthKit. It features zero-step camp rituals for rest days, 12 illustrated survival knowledge cards, no ads, and 100% on-device privacy.",
+        "featureList": [
+          "Dual Apple HealthKit support for walking steps and wheelchair pushes",
+          "30-day polar wilderness survival strategy (calories, hydration, weather, shelter)",
+          "Zero-step camp rituals for rest and recovery days",
+          "12 illustrated wilderness survival knowledge cards",
+          "100% local-first privacy with private iCloud sync, no ads, no account required"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does WildStep support wheelchair users?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. WildStep natively reads both daily walking steps and wheelchair pushes through Apple HealthKit, converting either form of movement equally into exploration energy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens on rest days when I have zero steps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WildStep includes calm zero-step camp rituals so you are never locked out or punished on recovery days. You can tend camp, organize gear, and stay connected to your 30-day journey without forced streak pressure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does WildStep collect my Apple Health data or show ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. WildStep is 100% local-first. Your Apple HealthKit data is read strictly on your device and never leaves your iPhone. There are no ads, no third-party trackers, and no account registration required. Progress syncs privately via your personal iCloud."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #1c1e21;
-      --muted: #525860;
-      --border: #e1e4e8;
-      --card: #f6f8fa;
-      --accent: #0f62fe;
+      --bg: #0b0f14;
+      --surface: #141b24;
+      --border: #253244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --text: #e6edf3;
-        --muted: #9da7b3;
-        --border: #30363d;
-        --card: #161b22;
-        --accent: #58a6ff;
-      }
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 2rem 1.25rem 4rem;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
     header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.25rem;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
     }
-    h1 {
-      font-size: 1.9rem;
-      margin: 0 0 0.35rem;
-      letter-spacing: -0.02em;
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .lang-nav a { margin-left: 14px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+    .hero {
+      padding: 64px 0 48px; text-align: center;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0;
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.2; margin-bottom: 18px;
     }
-    .lang-switch {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+    .hero p {
+      max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 1.1rem;
     }
-    .lang-switch button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      cursor: pointer;
+    .cta-btn {
+      display: inline-block; background: var(--accent); color: #0b0f14;
+      font-weight: 700; padding: 14px 28px; border-radius: 10px; font-size: 1rem;
+      transition: background 0.2s;
     }
-    .lang-switch button.active {
-      background: var(--accent);
-      color: #ffffff;
+    .cta-btn:hover { background: var(--accent-hover); text-decoration: none; }
+    .badges { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+    .section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.6rem; margin-bottom: 24px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
     }
-    h2 {
-      font-size: 1.2rem;
-      margin: 2rem 0 0.6rem;
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
     }
-    p, li {
-      font-size: 1rem;
-    }
-    .highlight {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
     footer {
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    body[data-lang="en"] .zh { display: none; }
-    body[data-lang="zh"] .en { display: none; }
-    body[data-lang="both"] .zh {
-      margin-top: 0.35rem;
-    }
-    .support-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin-top: 0.75rem;
+      padding: 36px 0; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; text-align: center;
     }
   </style>
 </head>
-<body data-lang="both">
-  <main>
+<body>
+  <div class="container">
     <header>
-      <div>
-        <h1 class="en">WildStep Privacy Policy &amp; Support</h1>
-        <h1 class="zh">WildStep 隐私政策与技术支持</h1>
-        <p class="subtitle en">Effective Date: December 15, 2026 &middot; Independent iOS Application</p>
-        <p class="subtitle zh">生效日期：2026 年 12 月 15 日 &middot; 独立 iOS 应用</p>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en">English</button>
-        <button type="button" data-set-lang="zh">简体中文</button>
-        <button type="button" data-set-lang="both" class="active">双语</button>
-      </div>
+      <div class="brand">WildStep: Move &amp; Survive</div>
+      <nav class="lang-nav" aria-label="Language">
+        <a href="./" class="active">EN</a>
+        <a href="./fr/">FR</a>
+        <a href="./zh/">中文</a>
+      </nav>
     </header>
 
-    <div class="highlight">
-      <div class="en">
-        <strong>Summary:</strong> WildStep does not operate external backend servers. Your Apple Health data stays strictly on your device, and your game progress is stored locally and synced privately through Apple iCloud.
-      </div>
-      <div class="zh">
-        <strong>摘要：</strong> WildStep 不设任何外部后端服务器。您的 Apple 健康数据仅保留在本地设备中，游戏进度存储在本地，并通过您个人的 Apple iCloud 私有同步。
-      </div>
-    </div>
-
-    <section>
-      <h2 class="en">1. Apple HealthKit Data</h2>
-      <h2 class="zh">1. Apple HealthKit 健康数据</h2>
-      <p class="en">
-        With your explicit permission, WildStep uses Apple HealthKit on your device to read your daily <strong>step count</strong> and <strong>wheelchair push count</strong>. This data is processed exclusively in local memory on your iPhone to convert real-world movement into in-game exploration and survival energy.
-      </p>
-      <p class="zh">
-        在获得您的明确授权后，WildStep 会在设备本地调用 Apple HealthKit 读取您的每日<strong>步数</strong>与<strong>轮椅推行次数</strong>。这些数据仅在您的 iPhone 本地内存中处理，用于将现实中的日常活动转化为游戏内的探索与生存能量。
-      </p>
-      <ul class="en">
-        <li>Your raw Apple Health data never leaves your device.</li>
-        <li>We do not transmit, store, sell, or share HealthKit data with any external servers, third parties, advertisers, or data brokers.</li>
-        <li>You can revoke HealthKit read access at any time via <em>iOS Settings &gt; Health &gt; Data Access &amp; Devices &gt; WildStep</em>.</li>
-      </ul>
-      <ul class="zh">
-        <li>您的原始 Apple 健康数据永远不会离开您的设备。</li>
-        <li>我们不会向任何外部服务器、第三方、广告商或数据经纪商传输、存储、出售或共享 HealthKit 数据。</li>
-        <li>您可以随时前往 <em>iOS 设置 &gt; 健康 &gt; 数据访问与设备 &gt; WildStep</em> 撤销读取权限。</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="en">2. Game Progress, Apple iCloud Sync &amp; Data Deletion</h2>
-      <h2 class="zh">2. 游戏进度、Apple iCloud 同步与数据删除</h2>
-      <p class="en">
-        Your survival progress, camp inventory, and unlocked bushcraft knowledge cards are stored locally on your device and optionally synced across your Apple devices using your private <strong>Apple iCloud (CloudKit)</strong> account. We have no access to your private iCloud container or Apple ID credentials.
-      </p>
-      <p class="zh">
-        您的生存进度、营地物资以及已解锁的荒野知识卡均保存在设备本地，并可通过您个人的 <strong>Apple iCloud（CloudKit）</strong>账户在您的 Apple 设备间同步。开发者无法访问您的私有 iCloud 容器或 Apple ID 凭据。
-      </p>
-      <p class="en"><strong>How to Delete Your Data:</strong> You maintain full control over your game data at all times:</p>
-      <p class="zh"><strong>如何删除您的数据：</strong> 您始终对自己的游戏数据拥有完全控制权：</p>
-      <ul class="en">
-        <li><strong>Local Data:</strong> Uninstalling WildStep from your iPhone permanently removes all locally stored game data.</li>
-        <li><strong>iCloud Sync Data:</strong> To delete your synced cloud save, go to <em>iOS Settings &gt; [Your Name] &gt; iCloud &gt; Manage Account Storage &gt; WildStep</em> and select <em>Delete Data</em>.</li>
-      </ul>
-      <ul class="zh">
-        <li><strong>本地数据：</strong> 从您的 iPhone 卸载 WildStep 即可永久删除所有本地保存的游戏数据。</li>
-        <li><strong>iCloud 同步数据：</strong> 如需删除云端同步存档，请前往 <em>iOS 设置 &gt; [您的姓名] &gt; iCloud &gt; 管理账户储存空间 &gt; WildStep</em>，选择<em>删除数据</em>。</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="en">3. Optional Friends &amp; Progress Sharing</h2>
-      <h2 class="zh">3. 可选的好友与进度分享功能</h2>
-      <p class="en">
-        If you choose to use the optional Friends feature, only the display name and high-level survival progress (such as current survival day or milestone status) that you opt to share are synced via Apple CloudKit so connected friends can follow your 30-day journey. Raw Apple HealthKit data is never shared with friends. You may remove friends or stop sharing progress at any time within the app.
-      </p>
-      <p class="zh">
-        如果您选择使用可选的好友功能，系统仅会通过 Apple CloudKit 同步您主动选择分享的昵称和概要生存进度（例如当前生存天数或里程碑状态），以便已添加的好友查看您的 30 天极地旅程。原始 Apple HealthKit 数据绝不会分享给好友。您可以随时在应用内移除好友或停止分享进度。
-      </p>
-    </section>
-
-    <section>
-      <h2 class="en">4. No Ads, Analytics, or Cross-App Tracking</h2>
-      <h2 class="zh">4. 无广告、无统计分析或跨应用追踪</h2>
-      <p class="en">
-        WildStep contains zero third-party advertising SDKs, behavioral analytics trackers, or cross-app tracking identifiers. We do not profile users or monetize personal information.
-      </p>
-      <p class="zh">
-        WildStep 不包含任何第三方广告 SDK、行为分析统计代码或跨应用追踪标识符。我们不会对用户进行画像，也不会通过个人信息变现。
-      </p>
-    </section>
-
-    <section>
-      <h2 class="en">5. In-App Purchases</h2>
-      <h2 class="zh">5. 应用内购买</h2>
-      <p class="en">
-        Any optional in-app purchases are processed securely by Apple through the App Store. WildStep never receives or stores your payment card or billing details.
-      </p>
-      <p class="zh">
-        所有可选的应用内购买均由 Apple 通过 App Store 安全处理。WildStep 绝不会接收或存储您的银行卡或账单信息。
-      </p>
-    </section>
-
-    <section>
-      <h2 class="en">6. Children&rsquo;s Privacy</h2>
-      <h2 class="zh">6. 儿童隐私保护</h2>
-      <p class="en">
-        Because WildStep operates without external developer servers, we do not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
-      </p>
-      <p class="zh">
-        由于 WildStep 不依赖外部开发者服务器运行，我们不会主动收集 13 周岁以下儿童（或您所在司法管辖区规定的数字同意年龄以下未成年人）的任何个人信息。
-      </p>
-    </section>
-
-    <section>
-      <h2 class="en">7. Changes to This Policy</h2>
-      <h2 class="zh">7. 本政策的更新</h2>
-      <p class="en">
-        If future updates introduce optional features that affect data handling, this page will be updated with a revised effective date prior to release.
-      </p>
-      <p class="zh">
-        如果未来的版本更新引入了会影响数据处理方式的可选功能，我们将在发布前更新本页面并标注新的生效日期。
-      </p>
-    </section>
-
-    <section id="support">
-      <h2 class="en">8. Contact &amp; App Support</h2>
-      <h2 class="zh">8. 联系我们与技术支持</h2>
-      <p class="en">
-        For privacy inquiries, feedback, or technical support with WildStep, please contact the developer directly. Common troubleshooting tips (HealthKit step sync, iCloud restore, and In-App Purchase restoration) are also listed below.
-      </p>
-      <p class="zh">
-        如果您对 WildStep 有任何隐私疑问、产品建议或技术支持需求，欢迎直接联系开发者。下方也附带常见问题的排查说明（HealthKit 步数同步、iCloud 存档恢复与内购恢复）。
-      </p>
-      <div class="support-card">
-        <p style="margin-top: 0;">
-          <strong class="en">Support Email:</strong>
-          <strong class="zh">支持邮箱：</strong>
-          <a href="mailto:maybe8209@gmail.com">maybe8209@gmail.com</a>
+    <main>
+      <section class="hero">
+        <h1>Your real-world movement is your lifeline in the polar wild.</h1>
+        <p>
+          <strong>WildStep: Move &amp; Survive</strong> is a calm, realistic 30-day subarctic wilderness survival game for iOS. Powered by your daily walking steps or wheelchair pushes via Apple HealthKit—with zero-step camp rituals for rest days, no ads, and 100% on-device privacy.
         </p>
-        <ul class="en" style="margin-bottom: 0;">
-          <li><strong>Steps Not Syncing:</strong> Open <em>iOS Settings &gt; Health &gt; Data Access &amp; Devices &gt; WildStep</em> and ensure Step Count / Wheelchair Push permissions are turned on.</li>
-          <li><strong>Restore Purchases:</strong> Open <em>Camp &gt; Store &amp; Wardrobe</em> in the app and tap <em>Restore Purchases</em> while signed into the same Apple ID.</li>
-          <li><strong>Bug Reports:</strong> Please include your iPhone model, iOS version, and a brief description of what happened.</li>
-        </ul>
-        <ul class="zh" style="margin-bottom: 0;">
-          <li><strong>步数未同步：</strong> 请前往 <em>iOS 设置 &gt; 健康 &gt; 数据访问与设备 &gt; WildStep</em>，确认已开启“步数”或“轮椅推行”读取权限。</li>
-          <li><strong>恢复已购主题包：</strong> 请登录购买时使用的 Apple ID，在应用内打开<em>营地 &gt; 营地商店</em>并点击<em>恢复购买</em>。</li>
-          <li><strong>问题反馈：</strong> 发送邮件时请附上您的 iPhone 型号、iOS 系统版本以及问题简要描述，以便快速定位。</li>
-        </ul>
-      </div>
-    </section>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">
+          Download on the App Store (iOS)
+        </a>
+        <div class="badges">iOS • Apple HealthKit • Offline-First • English / Français / 中文</div>
+      </section>
+
+      <section class="section">
+        <h2>Why players choose WildStep</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Steps &amp; Wheelchair Pushes</h3>
+            <p>Native Apple HealthKit integration converts both daily walking steps and wheelchair pushes equally into exploration energy.</p>
+          </div>
+          <div class="card">
+            <h3>30-Day Polar Survival Strategy</h3>
+            <p>Forage, fish frozen rivers, gather firewood, build shelter, and manage calories and hydration against incoming blizzards.</p>
+          </div>
+          <div class="card">
+            <h3>Zero-Step Camp Rituals</h3>
+            <p>Rest days are respected. Tend the fire, organize gear, and read 12 illustrated wilderness survival knowledge cards without streak anxiety.</p>
+          </div>
+          <div class="card">
+            <h3>100% Local-First Privacy</h3>
+            <p>No servers, no accounts, no ads, and no tracking. Your HealthKit data stays strictly on your iPhone, with optional private iCloud sync.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Who is WildStep built for?</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>People tired of streak pressure</h3>
+            <p>Unlike competitive step trackers or noisy leaderboards, WildStep rewards steady real-life pacing and lets you recover on low-energy days.</p>
+          </div>
+          <div class="card">
+            <h3>Fans of grounded wilderness survival</h3>
+            <p>Inspired by realistic survival endurance, every calorie, drop of water, and forecast shift matters across 30 days in the cold.</p>
+          </div>
+          <div class="card">
+            <h3>Privacy-conscious &amp; wheelchair users</h3>
+            <p>Designed from day one to be inclusive of wheelchair movement and completely free of external data collection.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Does WildStep support wheelchair users?</h3>
+          <p>Yes. WildStep natively reads both daily walking steps and wheelchair pushes through Apple HealthKit, converting either form of movement equally into exploration energy.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens on rest days when I have zero steps?</h3>
+          <p>WildStep includes calm zero-step camp rituals so you are never locked out or punished on recovery days. You can tend camp, organize gear, and stay connected to your 30-day journey.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does WildStep collect my HealthKit data or show ads?</h3>
+          <p>No. Your Apple HealthKit data is read strictly on-device and never uploaded to any server. There are no ads, no trackers, and no account sign-up required.</p>
+        </div>
+      </section>
+
+      <section class="section" id="support">
+        <h2>Support</h2>
+        <p style="color: var(--muted);">
+          Need help with HealthKit permissions, iCloud sync, or have feedback on WildStep? Reach out anytime at
+          <a href="mailto:support@wildstep.app">support@wildstep.app</a>.
+        </p>
+      </section>
+
+      <section class="section" id="privacy">
+        <h2>Privacy Policy</h2>
+        <p style="color: var(--muted);">
+          <strong>Data Not Collected:</strong> WildStep: Move &amp; Survive does not collect, store, or transmit any personal or health data to external servers. Apple HealthKit data (steps and wheelchair pushes) is accessed locally on your device solely to power gameplay. Game progress is stored locally and optionally synced via your private Apple iCloud account.
+        </p>
+      </section>
+    </main>
 
     <footer>
-      <span class="en">&copy; 2026 WildStep. Built independently in Montr&eacute;al, Qu&eacute;bec, Canada.</span>
-      <span class="zh">&copy; 2026 WildStep · 独立开发于加拿大魁北克蒙特利尔。</span>
+      <p>&copy; 2026 WildStep: Move &amp; Survive. All rights reserved. | <a href="./llms.txt">llms.txt</a></p>
     </footer>
-  </main>
-
-  <script>
-    (function () {
-      var buttons = document.querySelectorAll('[data-set-lang]');
-      function applyLang(lang) {
-        document.body.setAttribute('data-lang', lang);
-        buttons.forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
-        });
-      }
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          applyLang(btn.getAttribute('data-set-lang'));
-        });
-      });
-      var params = new URLSearchParams(window.location.search);
-      var qLang = params.get('lang');
-      if (qLang === 'en' || qLang === 'zh' || qLang === 'both') {
-        applyLang(qLang);
-      }
-    })();
-  </script>
+  </div>
 </body>
 </html>
