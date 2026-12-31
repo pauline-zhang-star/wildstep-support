@@ -161,29 +161,31 @@
     .badges { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
 
     .phone-frame {
-      max-width: 280px;
+      max-width: 240px;
       margin: 0 auto;
       padding: 10px;
       background: #111822;
       border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 36px;
+      border-radius: 34px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
-    .phone-frame img { width: 100%; height: auto; display: block; border-radius: 26px; }
+    .phone-frame img { width: 100%; height: auto; display: block; border-radius: 24px; }
 
     .section { padding: 52px 0; border-top: 1px solid var(--border); }
     .section h2 { font-size: 1.55rem; margin-bottom: 24px; letter-spacing: -0.01em; }
 
     .screenshots {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
     }
     .screenshots figure { margin: 0; text-align: center; }
     .screenshots img {
       width: 100%;
+      max-width: 210px;
+      margin: 0 auto;
       height: auto;
-      border-radius: 22px;
+      border-radius: 20px;
       border: 1px solid var(--border);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
       display: block;
@@ -254,16 +256,28 @@
         <h2>Inside WildStep</h2>
         <div class="screenshots">
           <figure>
-            <img src="./assets/camp.png" alt="Daily steps and polar camp status screen" loading="lazy" />
-            <figcaption>Daily steps &amp; camp status</figcaption>
+            <img src="./assets/appstore-01-survive.jpg" alt="Will you survive 30 days in the polar wild" loading="lazy" />
+            <figcaption>30-day polar survival</figcaption>
           </figure>
           <figure>
-            <img src="./assets/forage.png" alt="Wilderness foraging, fishing, and shelter crafting screen" loading="lazy" />
-            <figcaption>Forage, fish &amp; craft shelter</figcaption>
+            <img src="./assets/appstore-02-move.jpg" alt="Powered by your daily steps or wheelchair pushes" loading="lazy" />
+            <figcaption>Powered by your move</figcaption>
           </figure>
           <figure>
-            <img src="./assets/journal.png" alt="Illustrated wilderness survival knowledge cards" loading="lazy" />
-            <figcaption>12 survival knowledge cards</figcaption>
+            <img src="./assets/appstore-03-hunt.jpg" alt="Hunt, forage, and fish frozen rivers" loading="lazy" />
+            <figcaption>Forage, hunt &amp; fish</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/appstore-04-build.jpg" alt="Build shelter and gather firewood" loading="lazy" />
+            <figcaption>Build &amp; upgrade camp</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/appstore-05-learn.jpg" alt="12 illustrated wilderness survival knowledge cards" loading="lazy" />
+            <figcaption>Learn survival skills</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/appstore-06-danger.jpg" alt="Face blizzards and subzero hazards" loading="lazy" />
+            <figcaption>Brave polar hazards</figcaption>
           </figure>
         </div>
       </section>

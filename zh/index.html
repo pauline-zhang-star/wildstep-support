@@ -120,6 +120,25 @@
     .badges { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
     .section { padding: 48px 0; border-top: 1px solid var(--border); }
     .section h2 { font-size: 1.55rem; margin-bottom: 24px; }
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .screenshots figure { margin: 0; text-align: center; }
+    .screenshots img {
+      width: 100%;
+      max-width: 210px;
+      margin: 0 auto;
+      height: auto;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .screenshots img:hover { transform: translateY(-4px); }
+    .screenshots figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -157,6 +176,36 @@
           前往 App Store 下载 (iOS)
         </a>
         <div class="badges">iOS • Apple HealthKit • 离线可玩 • English / Français / 中文</div>
+      </section>
+
+      <section class="section">
+        <h2>游戏截图</h2>
+        <div class="screenshots">
+          <figure>
+            <img src="../assets/appstore-01-survive.jpg" alt="30 天极地荒野求生挑战" loading="lazy" />
+            <figcaption>30 天极地求生</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/appstore-02-move.jpg" alt="步数与轮椅推动双轨驱动" loading="lazy" />
+            <figcaption>步数与轮椅驱动</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/appstore-03-hunt.jpg" alt="荒野采集、狩猎与冰河垂钓" loading="lazy" />
+            <figcaption>采集、狩猎与垂钓</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/appstore-04-build.jpg" alt="搭建庇护所与生火取暖" loading="lazy" />
+            <figcaption>搭建与升级营地</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/appstore-05-learn.jpg" alt="12 张手绘野外生存知识卡" loading="lazy" />
+            <figcaption>学习生存知识</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/appstore-06-danger.jpg" alt="直面暴风雪与极寒考验" loading="lazy" />
+            <figcaption>应对极寒险境</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="section">
