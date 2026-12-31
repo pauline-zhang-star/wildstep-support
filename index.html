@@ -19,69 +19,118 @@
   <meta property="og:image" content="https://pauline-zhang-star.github.io/wildstep-support/assets/camp.png" />
 
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "name": "WildStep: Move & Survive",
-          "operatingSystem": "iOS",
-          "applicationCategory": "GameApplication",
-          "applicationSubCategory": "Strategy, Health & Fitness",
-          "url": "https://pauline-zhang-star.github.io/wildstep-support/",
-          "downloadUrl": "https://apps.apple.com/app/id6844812600",
-          "inLanguage": ["en", "fr", "zh"],
-          "description": "WildStep: Move & Survive is a 30-day polar wilderness survival strategy game for iOS powered by daily walking steps or wheelchair pushes via Apple HealthKit.",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "@id": "https://pauline-zhang-star.github.io/wildstep-support/#app",
+        "name": "WildStep: Move & Survive",
+        "alternateName": "WildStep Move and Survive",
+        "disambiguatingDescription": "A 30-day polar survival iOS game powered by Apple HealthKit walking steps and wheelchair pushes, featuring zero-step camp rituals and 100% local privacy. Distinct from Wildstep by Outer Sky and Unity asset packs.",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Survival / Fitness Walking Game",
+        "operatingSystem": "iOS 17.0 or later",
+        "inLanguage": ["en", "fr", "zh-Hans"],
+        "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "author": {
+          "@type": "Person",
+          "name": "Bo Zhang"
         },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Does WildStep support wheelchair users?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. WildStep natively reads both daily walking steps and wheelchair pushes through Apple HealthKit, converting either equally into exploration energy."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What happens on rest days when I have zero steps?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "WildStep includes calm zero-step camp rituals so you are never locked out or punished on recovery days."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does WildStep collect my HealthKit data or show ads?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Your Apple HealthKit data is read strictly on-device and never uploaded to any server."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does WildStep work with Apple Watch?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. WildStep reads daily walking steps and wheelchair pushes directly from Apple HealthKit, so activity tracked on your Apple Watch syncs automatically."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How is WildStep different from typical streak-based step apps?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Instead of punishing missed days with broken streaks, loud notifications, or ads, WildStep offers a calm, realistic 30-day polar survival experience with zero-step camp rituals on rest days."
-              }
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-31",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "App Store Download (7-Day Free Trial)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Monthly Subscription",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Annual Subscription (Includes Apple Family Sharing up to 6 members)",
+            "price": "29.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Lifetime Unlock (50% Off Launch Offer)",
+            "price": "29.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        ],
+        "sameAs": [
+          "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+          "https://pauline-zhang-star.github.io/wildstep-support/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://pauline-zhang-star.github.io/wildstep-support/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does WildStep: Move & Survive cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As of December 31, 2026, WildStep: Move & Survive is free to download on iOS with a 7-day free trial. Full access is $4.99/month, $29.99/year (includes Apple Family Sharing for up to 6 members), or $29.99 one-time Lifetime unlock (50% off launch offer). There are no ads."
             }
-          ]
-        }
-      ]
-    }
-    </script>
+          },
+          {
+            "@type": "Question",
+            "name": "Does WildStep support wheelchair users?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. WildStep natively reads both daily walking steps and wheelchair pushes through Apple HealthKit, converting either equally into exploration energy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens on rest days when I have zero steps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WildStep includes calm zero-step camp rituals so you are never locked out or punished on recovery days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does WildStep collect my HealthKit data or show ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your Apple HealthKit data is read strictly on-device and never uploaded to any server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does WildStep work with Apple Watch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. WildStep reads daily walking steps and wheelchair pushes directly from Apple HealthKit, so activity tracked on your Apple Watch syncs automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is WildStep different from typical streak-based step apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of punishing missed days with broken streaks, loud notifications, or ads, WildStep offers a calm, realistic 30-day polar survival experience with zero-step camp rituals on rest days."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -319,7 +368,7 @@
           </div>
           <div class="card">
             <h3>7-Day Free Trial &amp; Flexible Plans</h3>
-            <p>Start with a 7-day free trial. Choose monthly or annual (Family Sharing for up to 6 people), or unlock Lifetime access—now 50% off.</p>
+            <p>Free to download on iOS with a 7-day free trial. Monthly $4.99 USD, Annual $29.99 USD (Apple Family Sharing up to 6 members), or Lifetime Unlock $29.99 USD one-time (50% off launch offer).</p>
           </div>
         </div>
       </section>
@@ -428,7 +477,7 @@
         </div>
         <div class="faq-item">
           <h3>What does the free trial and pricing include?</h3>
-          <p>WildStep includes a 7-day free trial. Afterward, you can choose a monthly or annual subscription—annual plans support Apple Family Sharing for up to 6 family members. A one-time Lifetime purchase is also available, currently at 50% off.</p>
+          <p><strong>Pricing (Updated Dec 31, 2026):</strong> Free to download on iOS with a 7-day free trial (no ads, no account required). Monthly: $4.99 USD / month; Annual: $29.99 USD / year (includes Apple Family Sharing for up to 6 members); Lifetime Unlock: $29.99 USD one-time (50% off launch offer — full lifetime access for the price of one year).</p>
         </div>
       </section>
 
