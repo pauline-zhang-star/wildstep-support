@@ -289,7 +289,87 @@
           </div>
         </div>
       </section>
+<section class="mv-section">
+  <h2>Official Music Videos</h2>
+  <div class="mv-grid">
+    
+    <!-- MV 1 -->
+    <div class="mv-card">
+      <div class="mv-wrapper">
+        <iframe 
+          src="https://www.youtube-nocookie.com/embed/bf-6zwW4E74" 
+          title="Sacred Breath"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <h3>Sacred Breath</h3>
+    </div>
 
+    <!-- MV 2 -->
+    <div class="mv-card">
+      <div class="mv-wrapper">
+        <iframe 
+          src="https://www.youtube-nocookie.com/embed/FgrQC3JNUj4" 
+          title="Wild in My Veins"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <h3>Wild in My Veins</h3>
+    </div>
+
+    <!-- MV 3 -->
+    <div class="mv-card">
+      <div class="mv-wrapper">
+        <iframe 
+          src="https://www.youtube-nocookie.com/embed/smH-rvqzjfQ" 
+          title="Subzero Survival"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <h3>Subzero Survival</h3>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .mv-section {
+    max-width: 1100px;
+    margin: 48px auto;
+    padding: 0 16px;
+  }
+  .mv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .mv-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* 如果三支都是 9:16 竖屏，改成 9 / 16 */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111;
+  }
+  .mv-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .mv-card h3 {
+    margin: 12px 0 0;
+    font-size: 1rem;
+    text-align: center;
+  }
+</style>
       <section class="section" id="faq">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-item">
