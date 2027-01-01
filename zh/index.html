@@ -22,104 +22,161 @@
 
   <!-- Schema.org JSON-LD: SoftwareApplication & FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "MobileApplication",
-        "@id": "https://wildstepapp.com/#app",
-        "name": "WildStep: Move & Survive",
-        "alternateName": "WildStep Move and Survive",
-        "disambiguatingDescription": "A 30-day polar survival iOS game powered by Apple HealthKit walking steps and wheelchair pushes, featuring zero-step camp rituals and 100% local privacy. Distinct from Wildstep by Outer Sky and Unity asset packs.",
-        "applicationCategory": "GameApplication",
-        "applicationSubCategory": "Survival / Fitness Walking Game",
-        "operatingSystem": "iOS 17.0 or later",
-        "inLanguage": ["en", "fr", "zh-Hans"],
-        "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
-        "author": {
-          "@type": "Person",
-          "name": "Bo Zhang"
-        },
-        "datePublished": "2026-12-19",
-        "dateModified": "2026-12-31",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "App Store Download (7-Day Free Trial)",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "Monthly Subscription",
-            "price": "4.99",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "Annual Subscription (Includes Apple Family Sharing up to 6 members)",
-            "price": "29.99",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "Lifetime Unlock (50% Off Launch Offer, Includes Apple Family Sharing up to 6 members)",
-            "price": "29.99",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          }
-        ],
-        "sameAs": [
-          "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
-          "https://wildstepapp.com/",
-          "https://www.producthunt.com/products/wildstep-move-survive",
-          "https://pauline-zhang-star.itch.io/wildstep-move-survive",
-          "https://www.youtube.com/@WildStep-Move"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wildstepapp.com/zh/#webpage",
+      "url": "https://wildstepapp.com/zh/",
+      "name": "WildStep: Move & Survive — 30 天极地荒野求生 iOS 步数游戏",
+      "mainEntity": {
+        "@id": "https://wildstepapp.com/#app"
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://wildstepapp.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much does WildStep: Move & Survive cost?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "As of January 2027, WildStep: Move & Survive is free to download on iOS with a 7-day free trial. Full access is $4.99/month, $29.99/year (includes Apple Family Sharing for up to 6 members), or $29.99 one-time Lifetime unlock (50% off launch offer, also includes Apple Family Sharing for up to 6 members). There are no ads."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "WildStep 支持轮椅使用者吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "支持。WildStep 原生接入 Apple HealthKit，平等读取日常步行步数与轮椅推动计数，两种移动方式都会转化为荒野探索能量。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "休息日没有步数（零步数）怎么办？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "WildStep 专为真实生活节奏设计了安静的零步数营地仪式。在身体需要休养或未出门的日子里，你不会被惩罚或拒之门外，依然可以守望炉火、整理物资，延续 30 天旅程。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "WildStep 会收集我的健康数据或弹出广告吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不会。WildStep 采用纯本地隐私架构，你的 Apple HealthKit 数据仅在 iPhone 本地读取，绝不上传至任何外部服务器。游戏内无广告、无第三方追踪、无需注册账号，进度仅通过你个人的 iCloud 私密同步。"
-            }
-          }
-        ]
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#website"
+      },
+      "inLanguage": "zh-Hans",
+      "about": {
+        "@id": "https://wildstepapp.com/#app"
+      },
+      "publisher": {
+        "@id": "https://wildstepapp.com/#publisher"
+      },
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01"
+    },
+    {
+      "@type": [
+        "MobileApplication",
+        "VideoGame"
+      ],
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "alternateName": [
+        "WildStep iOS",
+        "WildStep Move and Survive"
+      ],
+      "disambiguatingDescription": "A 30-day polar survival iOS game powered by Apple HealthKit walking steps and wheelchair pushes, featuring zero-step camp rituals and 100% local privacy. Distinct from Wildstep by Outer Sky and Unity asset packs.",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival Strategy",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "author": {
+        "@id": "https://wildstepapp.com/#developer",
+        "@type": "Person",
+        "name": "Bo Zhang"
+      },
+      "datePublished": "2026-12-19",
+      "dateModified": "2027-01-01",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "App Store Download (7-Day Free Trial)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly Subscription",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Annual Subscription (Includes Apple Family Sharing up to 6 members)",
+          "price": "29.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime Unlock (50% Off Launch Offer, Includes Apple Family Sharing up to 6 members)",
+          "price": "29.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      ],
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ],
+      "identifier": "6844812600",
+      "installUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "url": "https://wildstepapp.com/",
+      "publisher": {
+        "@id": "https://wildstepapp.com/#publisher"
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does WildStep: Move & Survive cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of January 2027, WildStep: Move & Survive is free to download on iOS with a 7-day free trial. Full access is $4.99/month, $29.99/year (includes Apple Family Sharing for up to 6 members), or $29.99 one-time Lifetime unlock (50% off launch offer, also includes Apple Family Sharing for up to 6 members). There are no ads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WildStep 支持轮椅使用者吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。WildStep 原生接入 Apple HealthKit，平等读取日常步行步数与轮椅推动计数，两种移动方式都会转化为荒野探索能量。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "休息日没有步数（零步数）怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WildStep 专为真实生活节奏设计了安静的零步数营地仪式。在身体需要休养或未出门的日子里，你不会被惩罚或拒之门外，依然可以守望炉火、整理物资，延续 30 天旅程。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WildStep 会收集我的健康数据或弹出广告吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。WildStep 采用纯本地隐私架构，你的 Apple HealthKit 数据仅在 iPhone 本地读取，绝不上传至任何外部服务器。游戏内无广告、无第三方追踪、无需注册账号，进度仅通过你个人的 iCloud 私密同步。"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://wildstepapp.com/#publisher",
+      "@type": "Organization",
+      "name": "WildStep",
+      "url": "https://wildstepapp.com/",
+      "sameAs": [
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@id": "https://wildstepapp.com/#website",
+      "@type": "WebSite",
+      "url": "https://wildstepapp.com/",
+      "name": "WildStep: Move & Survive",
+      "publisher": {
+        "@id": "https://wildstepapp.com/#publisher"
+      }
+    }
+  ]
+}
   </script>
 
   <style>

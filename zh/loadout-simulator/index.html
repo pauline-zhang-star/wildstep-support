@@ -32,17 +32,28 @@
       "description": "纯前端交互式 WildStep 开局配装模拟器：基于游戏真实引擎数值，实时计算 14 选 5 随身负重耗卡（kcal/h）、储水上限、荤饵循环与零下 40°C 凿冰抗寒短板，支持三大高难大师挑战规则。",
       "inLanguage": "zh-Hans",
       "isPartOf": {
-        "@id": "https://wildstepapp.com/#app"
+        "@id": "https://wildstepapp.com/#website"
       },
       "applicationCategory": "GameApplication",
-      "operatingSystem": "Any (Browser)"
+      "operatingSystem": "Any (Browser)",
+      "about": {
+        "@id": "https://wildstepapp.com/#app"
+      },
+      "publisher": {
+        "@id": "https://wildstepapp.com/#publisher"
+      },
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01"
     },
     {
-      "@type": "MobileApplication",
+      "@type": [
+        "MobileApplication",
+        "VideoGame"
+      ],
       "@id": "https://wildstepapp.com/#app",
       "name": "WildStep: Move & Survive",
       "applicationCategory": "GameApplication",
-      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "applicationSubCategory": "Survival Strategy",
       "operatingSystem": "iOS 17.0 or later",
       "inLanguage": [
         "en",
@@ -56,7 +67,23 @@
         "https://www.producthunt.com/products/wildstep-move-survive",
         "https://pauline-zhang-star.itch.io/wildstep-move-survive",
         "https://www.youtube.com/@WildStep-Move"
-      ]
+      ],
+      "alternateName": [
+        "WildStep iOS",
+        "WildStep Move and Survive"
+      ],
+      "identifier": "6844812600",
+      "installUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "url": "https://wildstepapp.com/",
+      "author": {
+        "@id": "https://wildstepapp.com/#developer",
+        "@type": "Person",
+        "name": "Bo Zhang"
+      },
+      "publisher": {
+        "@id": "https://wildstepapp.com/#publisher"
+      },
+      "dateModified": "2027-01-01"
     },
     {
       "@type": "FAQPage",
@@ -87,6 +114,25 @@
           }
         }
       ]
+    },
+    {
+      "@id": "https://wildstepapp.com/#publisher",
+      "@type": "Organization",
+      "name": "WildStep",
+      "url": "https://wildstepapp.com/",
+      "sameAs": [
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@id": "https://wildstepapp.com/#website",
+      "@type": "WebSite",
+      "url": "https://wildstepapp.com/",
+      "name": "WildStep: Move & Survive",
+      "publisher": {
+        "@id": "https://wildstepapp.com/#publisher"
+      }
     }
   ]
 }
