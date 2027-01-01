@@ -10,7 +10,7 @@
 - **Official Website (EN):** https://pauline-zhang-star.github.io/wildstep-support/
 - **Official Website (FR):** https://pauline-zhang-star.github.io/wildstep-support/fr/
 - **Official Website (ZH):** https://pauline-zhang-star.github.io/wildstep-support/zh/
-- **Support & Contact:** mailto:maybe8209@gmail.com
+- **Support & Contact:** mailto:support@wildstepapp.com
 - **Languages:** English (EN), French (FR), Simplified Chinese (ZH)
 - **Monetization & Ads:** Free to download, no ads, no third-party tracking, no account required
 - **Privacy Architecture:** 100% local on-device Apple HealthKit processing; optional private Apple iCloud sync; App Store privacy label: Data Not Collected
