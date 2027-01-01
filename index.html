@@ -274,6 +274,8 @@
       .hero p { margin-left: auto; margin-right: auto; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/site-widgets.css" />
+  <script src="./assets/loadout-simulator.js" defer></script>
 </head>
 <body>
   <div class="container">
@@ -283,6 +285,7 @@
         <a href="./" class="active">EN</a>
         <a href="./fr/">FR</a>
         <a href="./zh/">中文</a>
+        <a href="./loadout-simulator/">Loadout Sim</a>
         <a href="./pricing/">Pricing</a>
       </nav>
     </header>
@@ -404,6 +407,52 @@
             <h3>Wheelchair Dual-Track &amp; Zero-Server Privacy</h3>
             <p>Walking steps and wheelchair pushes are treated as equal first-class movement inputs via Apple HealthKit. With zero external servers, no accounts, no ads, and no tracking, your health data never leaves your device—saves stay local with optional private iCloud sync.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="simulator">
+        <h2>Interactive 5-Tool Survival Loadout Simulator</h2>
+        <p style="color: var(--muted); margin-bottom: 20px; max-width: 780px;">
+          Pick up to 5 starting tools from all 14 authentic bushcraft items to preview real backpack calorie burn (+12 kcal/h per kg), water capacity, &lt;&minus;5&deg;C ice-breaking readiness, and Master Challenge constraints. <a href="./loadout-simulator/">Open standalone simulator &rarr;</a>
+        </p>
+        <div data-wildstep-loadout-sim data-lang="en"></div>
+      </section>
+
+      <section class="section" id="guides">
+        <h2>Deep-Dive Guides &amp; Architecture</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="./walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparison</span>
+              <h3>WalkScape Alternative</h3>
+              <p>Finite 30-day offline subarctic survival vs. online fantasy MMORPG skill grinding and streak counters.</p>
+            </div>
+            <span class="hub-card-arrow">Read comparison &rarr;</span>
+          </a>
+          <a class="hub-card" href="./wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">Accessibility</span>
+              <h3>Wheelchair Dual-Track HealthKit</h3>
+              <p>Native 1:1 Apple HealthKit pushCount &amp; stepCount support, zero GPS barriers, and restful camp rituals.</p>
+            </div>
+            <span class="hub-card-arrow">Explore accessibility &rarr;</span>
+          </a>
+          <a class="hub-card" href="./indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">Indoor Fitness</span>
+              <h3>No-GPS Walking Pad &amp; Treadmill</h3>
+              <p>Zero GPS battery drain, full desk walking pad support, and +25% iPhone-only indoor carry compensation.</p>
+            </div>
+            <span class="hub-card-arrow">See indoor guide &rarr;</span>
+          </a>
+          <a class="hub-card" href="./local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">Privacy</span>
+              <h3>Zero-Server Privacy Architecture</h3>
+              <p>App Store “Data Not Collected”: 100% on-device HealthKit queries, atomic saves, and private Apple CloudKit.</p>
+            </div>
+            <span class="hub-card-arrow">Inspect architecture &rarr;</span>
+          </a>
         </div>
       </section>
 <section class="mv-section">

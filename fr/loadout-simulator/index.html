@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur interactif des 5 outils de survie — WildStep : Move & Survive</title>
+  <meta name="description" content="Configurez vos 5 outils de départ parmi les 14 équipements de bushcraft de WildStep. Testez le poids du sac (kcal/h), la réserve d’eau et les défis Maître (Sac minimaliste, Sans silex, Hiver éclair)." />
+  <link rel="canonical" href="https://wildstepapp.com/fr/loadout-simulator/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/loadout-simulator/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/loadout-simulator/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/loadout-simulator/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/loadout-simulator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Simulateur interactif des 5 outils de survie — WildStep : Move & Survive" />
+  <meta property="og:description" content="Configurez vos 5 outils de départ parmi les 14 équipements de bushcraft de WildStep. Testez le poids du sac (kcal/h), la réserve d’eau et les défis Maître (Sac minimaliste, Sans silex, Hiver éclair)." />
+  <meta property="og:url" content="https://wildstepapp.com/fr/loadout-simulator/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://wildstepapp.com/fr/loadout-simulator/#webpage",
+      "url": "https://wildstepapp.com/fr/loadout-simulator/",
+      "name": "Simulateur interactif des 5 outils de survie — WildStep : Move & Survive",
+      "description": "Configurez vos 5 outils de départ parmi les 14 équipements de bushcraft de WildStep. Testez le poids du sac (kcal/h), la réserve d’eau et les défis Maître (Sac minimaliste, Sans silex, Hiver éclair).",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      },
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (Browser)"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/fr/loadout-simulator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Les poids et bonus affichés correspondent-ils exactement au jeu iOS ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Tous les poids (de 0,08 kg pour la pierre à feu jusqu’à 0,95 kg + 0,25 kg de flèches pour l’arc), bonus d’eau (+2 marmite, +2 gourde) et règles Maître proviennent directement des fichiers de configuration du jeu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle configuration choisir pour une première partie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pierre à feu, Marmite avec couvercle, Hachette, Ligne et hameçons et Couteau pliant offrent un équilibre idéal : feu fiable, eau purifiée (-30 % kcal), brise-glace sous -5 °C et boucle d’appâts gratuits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment allumer un feu dans le défi Départ sans silex ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Utilisez la fiche de survie Feu par archet avec du bois, un cordage (comme la paracorde), de l’amadou sec et 100 kcal."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+  <script src="../../assets/loadout-simulator.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../../fr/">WildStep : Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../../fr/">Accueil</a>
+        <a href="../../pricing/">Tarifs</a>
+        <a href="../../loadout-simulator/">EN</a>
+        <a href="../../fr/loadout-simulator/" class="active">FR</a>
+        <a href="../../zh/loadout-simulator/">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">Outil interactif • Valeurs réelles du moteur</span>
+        <h1>Simulateur de configuration : 5 outils de survie polaire</h1>
+        <p>Chaque expédition WildStep commence les mains vides dans une clairière avec 2 500 kcal et 100 d’hydratation. Sélectionnez vos outils parmi les 14 équipements officiels ci-dessous pour tester votre dépense horaire, votre capacité d’eau et votre résistance à &minus;40 &deg;C.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">Tester cette configuration sur iOS</a>
+      </section>
+
+      <section class="section" style="border-top: 0; padding-top: 12px;">
+        <div data-wildstep-loadout-sim data-lang="fr"></div>
+      </section>
+
+      <section class="section">
+        <h2>Règles clés du moteur d’équipement</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Poids du sac = Calories par heure</h3>
+            <p>Chaque kilo gardé dans le sac à dos coûte <strong>+12 kcal/h</strong> et <strong>+0,2 eau/h</strong>. Dès votre arrivée au camp, transférez marmite et couverture dans l’entrepôt pour ramener ce surcoût à zéro !</p>
+          </div>
+          <div class="card">
+            <h3>Outils préservés à l’artisanat</h3>
+            <p>Le moteur d’artisanat par étiquettes protège vos précieux outils de départ (silex, marmite, couteau, scie, hachette, kit de pêche, arc) et ne consomme que les matériaux bruts.</p>
+          </div>
+          <div class="card">
+            <h3>Seuil de gel à &minus;5 &deg;C</h3>
+            <p>Sous &minus;5 &deg;C, la Berge de gravier gèle : la <strong>Hachette</strong> permet de briser la glace immédiatement, sinon il faudra d’abord fabriquer une hache en pierre.</p>
+          </div>
+          <div class="card">
+            <h3>Lien de partage instantané</h3>
+            <p>Utilisez le bouton <strong>Copier le lien</strong> pour enregistrer ou partager votre sélection exacte (<code>?mode=...&amp;gear=...</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Questions fréquentes</h2>
+        <div class="faq-item">
+          <h3>Les poids et bonus affichés correspondent-ils exactement au jeu iOS ?</h3>
+          <p>Oui. Tous les poids (de 0,08 kg pour la pierre à feu jusqu’à 0,95 kg + 0,25 kg de flèches pour l’arc), bonus d’eau (+2 marmite, +2 gourde) et règles Maître proviennent directement des fichiers de configuration du jeu.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Quelle configuration choisir pour une première partie ?</h3>
+          <p>Pierre à feu, Marmite avec couvercle, Hachette, Ligne et hameçons et Couteau pliant offrent un équilibre idéal : feu fiable, eau purifiée (-30 % kcal), brise-glace sous -5 °C et boucle d’appâts gratuits.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Comment allumer un feu dans le défi Départ sans silex ?</h3>
+          <p>Utilisez la fiche de survie Feu par archet avec du bois, un cordage (comme la paracorde), de l’amadou sec et 100 kcal.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Guides thématiques & simulateur interactif</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../../fr/walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparatif</span>
+              <h3>Alternative à WalkScape</h3>
+              <p>Survie polaire hors ligne de 30 jours face au grind MMORPG en ligne.</p>
+            </div>
+            <span class="hub-card-arrow">Lire le comparatif →</span>
+          </a>
+          <a class="hub-card" href="../../fr/wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">Accessibilité</span>
+              <h3>Double voie fauteuil</h3>
+              <p>Prise en charge native 1:1 des poussées HealthKit et des pas.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’accessibilité →</span>
+          </a>
+          <a class="hub-card" href="../../fr/indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">Marche intérieure</span>
+              <h3>Jeu sans GPS (Walking Pad)</h3>
+              <p>Zéro GPS, zéro batterie gaspillée et bonus +25 % iPhone seul.</p>
+            </div>
+            <span class="hub-card-arrow">Guide intérieur →</span>
+          </a>
+          <a class="hub-card" href="../../fr/local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">Vie privée</span>
+              <h3>Architecture zéro serveur</h3>
+              <p>Traitement HealthKit 100 % local et synchronisation CloudKit privée.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’architecture →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep : Move &amp; Survive. | <a href="../../fr/">Accueil</a> | <a href="../../pricing/">Tarifs</a> | <a href="../../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

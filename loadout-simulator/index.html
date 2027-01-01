@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Tool Polar Survival Loadout Simulator — WildStep: Move & Survive</title>
+  <meta name="description" content="Interactive 14-pick-5 survival gear calculator for WildStep: Move & Survive. Test Standard, Minimalist (3 tools), No-Flint, and Flash Freeze loadouts with real backpack weight burn, water capacity, and −40°C readiness." />
+  <link rel="canonical" href="https://wildstepapp.com/loadout-simulator/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/loadout-simulator/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/loadout-simulator/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/loadout-simulator/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/loadout-simulator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="5-Tool Polar Survival Loadout Simulator — WildStep: Move & Survive" />
+  <meta property="og:description" content="Interactive 14-pick-5 survival gear calculator for WildStep: Move & Survive. Test Standard, Minimalist (3 tools), No-Flint, and Flash Freeze loadouts with real backpack weight burn, water capacity, and −40°C readiness." />
+  <meta property="og:url" content="https://wildstepapp.com/loadout-simulator/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://wildstepapp.com/loadout-simulator/#webpage",
+      "url": "https://wildstepapp.com/loadout-simulator/",
+      "name": "5-Tool Polar Survival Loadout Simulator — WildStep: Move & Survive",
+      "description": "Interactive 14-pick-5 survival gear calculator for WildStep: Move & Survive. Test Standard, Minimalist (3 tools), No-Flint, and Flash Freeze loadouts with real backpack weight burn, water capacity, and −40°C readiness.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      },
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (Browser)"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/loadout-simulator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the weights and modifiers in this simulator accurate to the iOS game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every item weight (from 0.08 kg Flint & Steel up to 0.95 kg Hunting Bow + 0.25 kg for 5 wooden arrows), water capacity bonus (+2 Pot, +2 Canteen), and Master Challenge restriction comes directly from WildStep’s live JSON and Swift engine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best 5-tool loadout for a first-time player?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A classic balanced first-run loadout is Flint & Steel, Lidded Iron Pot, Hatchet, Fishing Line & Hooks, and Folding Knife—covering reusable fire, −30% boiling cost, < −5°C ice-breaking, 60% fishing, and +1 free meat bait whenever cooking fish or meat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you start a fire in No-Flint Start mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unlock the Bow Drill Fire knowledge card and combine wood + cordage (such as Paracord Spool) + dry tinder along with 100 kcal to ignite a campfire without flint."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+  <script src="../assets/loadout-simulator.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../">WildStep: Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../">Home</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../loadout-simulator/" class="active">EN</a>
+        <a href="../fr/loadout-simulator/">FR</a>
+        <a href="../zh/loadout-simulator/">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">Interactive Tool • Real Game Engine Values</span>
+        <h1>5-Tool Polar Survival Loadout Simulator</h1>
+        <p>Every WildStep run drops you into an empty subarctic clearing with 2,500 kcal and 100 hydration. Pick your starting tools from the 14 authentic bushcraft items below to simulate backpack calorie burn, water storage, and &minus;40&deg;C bottlenecks.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">Test Your Build in WildStep (iOS)</a>
+      </section>
+
+      <section class="section" style="border-top: 0; padding-top: 12px;">
+        <div data-wildstep-loadout-sim data-lang="en"></div>
+      </section>
+
+      <section class="section">
+        <h2>How the Game Engine Calculates Your Starting Loadout</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Backpack Weight = Hourly Burn</h3>
+            <p>Items carried in your backpack add <strong>+12 kcal/hour per kg</strong> and <strong>+0.2 hydration drain/hour per kg</strong>. As soon as you enter camp, stash stationary gear (Pot, Wool Blanket, extra Wire) in Camp Storage to drop carry burn to zero!</p>
+          </div>
+          <div class="card">
+            <h3>Tools Are Protected in Crafting</h3>
+            <p>WildStep’s tag-based crafting engine preserves reusable starting tools (Flint, Pot, Knife, Multitool, Saw, Hatchet, Fishing Kit, Bow) while consuming gathered raw materials.</p>
+          </div>
+          <div class="card">
+            <h3>The &minus;5&deg;C River Ice Threshold</h3>
+            <p>Once polar temperatures drop below &minus;5&deg;C, Gravel Riverbank freezes over. Carrying a <strong>Hatchet</strong> lets you chop ice immediately; otherwise, craft an Improvised Stone Axe first.</p>
+          </div>
+          <div class="card">
+            <h3>Shareable Archetype Links</h3>
+            <p>Click <strong>Copy Build Link</strong> inside the simulator to generate a deep-linked URL (<code>?mode=...&amp;gear=...</code>) you can bookmark or share with friends.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Are the weights and modifiers in this simulator accurate to the iOS game?</h3>
+          <p>Yes. Every item weight (from 0.08 kg Flint & Steel up to 0.95 kg Hunting Bow + 0.25 kg for 5 wooden arrows), water capacity bonus (+2 Pot, +2 Canteen), and Master Challenge restriction comes directly from WildStep’s live JSON and Swift engine.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the best 5-tool loadout for a first-time player?</h3>
+          <p>A classic balanced first-run loadout is Flint & Steel, Lidded Iron Pot, Hatchet, Fishing Line & Hooks, and Folding Knife—covering reusable fire, −30% boiling cost, < −5°C ice-breaking, 60% fishing, and +1 free meat bait whenever cooking fish or meat.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do you start a fire in No-Flint Start mode?</h3>
+          <p>Unlock the Bow Drill Fire knowledge card and combine wood + cordage (such as Paracord Spool) + dry tinder along with 100 kcal to ignite a campfire without flint.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Explore Guides & Interactive Tools</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparison</span>
+              <h3>WalkScape Alternative</h3>
+              <p>Finite 30-day offline bushcraft survival vs. online fantasy RPG grinding.</p>
+            </div>
+            <span class="hub-card-arrow">Read comparison →</span>
+          </a>
+          <a class="hub-card" href="../wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">Accessibility</span>
+              <h3>Wheelchair Dual-Track</h3>
+              <p>Native Apple HealthKit pushCount + stepCount 1:1 integration.</p>
+            </div>
+            <span class="hub-card-arrow">Explore accessibility →</span>
+          </a>
+          <a class="hub-card" href="../indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">Indoor Fitness</span>
+              <h3>No-GPS Walking Pad Game</h3>
+              <p>Zero GPS battery drain + 25% iPhone-only indoor step bonus.</p>
+            </div>
+            <span class="hub-card-arrow">See indoor guide →</span>
+          </a>
+          <a class="hub-card" href="../local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">Privacy</span>
+              <h3>Zero-Server Architecture</h3>
+              <p>100% on-device HealthKit processing & private Apple CloudKit sync.</p>
+            </div>
+            <span class="hub-card-arrow">Inspect architecture →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep: Move &amp; Survive. | <a href="../">Home</a> | <a href="../pricing/">Pricing</a> | <a href="../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

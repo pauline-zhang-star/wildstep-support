@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>零服务器 Apple HealthKit 本地隐私架构解析 — WildStep: Move & Survive</title>
+  <meta name="description" content="深入解析 WildStep 如何实现 100% 设备本地处理 Apple HealthKit 步数与轮椅数据：零开发者服务器、免注册账号、零广告追踪 SDK、本地原子存档与个人私有 Apple CloudKit 同步。" />
+  <link rel="canonical" href="https://wildstepapp.com/zh/local-first-healthkit-privacy/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/local-first-healthkit-privacy/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/local-first-healthkit-privacy/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/local-first-healthkit-privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/local-first-healthkit-privacy/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="零服务器 Apple HealthKit 本地隐私架构解析 — WildStep: Move & Survive" />
+  <meta property="og:description" content="深入解析 WildStep 如何实现 100% 设备本地处理 Apple HealthKit 步数与轮椅数据：零开发者服务器、免注册账号、零广告追踪 SDK、本地原子存档与个人私有 Apple CloudKit 同步。" />
+  <meta property="og:url" content="https://wildstepapp.com/zh/local-first-healthkit-privacy/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wildstepapp.com/zh/local-first-healthkit-privacy/#webpage",
+      "url": "https://wildstepapp.com/zh/local-first-healthkit-privacy/",
+      "name": "零服务器 Apple HealthKit 本地隐私架构解析 — WildStep: Move & Survive",
+      "description": "深入解析 WildStep 如何实现 100% 设备本地处理 Apple HealthKit 步数与轮椅数据：零开发者服务器、免注册账号、零广告追踪 SDK、本地原子存档与个人私有 Apple CloudKit 同步。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/zh/local-first-healthkit-privacy/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "WildStep 真的没有任何后台服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "真的没有。WildStep 是纯原生 SwiftUI 单机优先应用，所有生存结算、事件与 60 段三语短波电台音频全部内置于安装包本地；可选云同步完全托管在 Apple 官方 CloudKit。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WildStep 会往我的「苹果健康」里写入数据吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。WildStep 仅请求步数与轮椅推行的「读取」权限，零写入权限，绝不污染你的苹果健康记录。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "坐飞机或在没有信号的户外荒野能玩吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全可以！探索、打猎、凿冰、73 道合成配方、13 张知识卡与营地音效全部支持纯离线运行。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果有隐私或支持问题如何联系开发者？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "欢迎随时发送邮件至 support@wildstepapp.com。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../../zh/">WildStep: Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../../zh/">首页</a>
+        <a href="../../pricing/">价格</a>
+        <a href="../../local-first-healthkit-privacy/">EN</a>
+        <a href="../../fr/local-first-healthkit-privacy/">FR</a>
+        <a href="../../zh/local-first-healthkit-privacy/" class="active">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">零服务器隐私架构 • App Store 认证：未收集数据</span>
+        <h1>你的健康数据只属于你的 iPhone，不属于任何游戏公司的后台服务器。</h1>
+        <p>市面上大多数运动与计步应用动辄要求手机号/邮箱登录、把全天步数时间线上传至云端数据库，并植入广告归因 SDK。<strong>WildStep: Move &amp; Survive</strong> 从架构底层彻底砍掉了开发者服务器。</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">免注册下载 WildStep（含 7 天试用）</a>
+      </section>
+
+      <div class="ws-callout">
+        <strong>App Store 隐私标签「未收集数据（Data Not Collected）」：</strong> WildStep 零第三方统计 SDK、零广告追踪标识符（IDFA）、零外部遥测上报，开发者不运营任何一台业务后台服务器。
+      </div>
+
+      <section class="section">
+        <h2>五层本地优先（Local-First）技术架构</h2>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>架构层级</th>
+                <th>WildStep 工程实现</th>
+                <th>是否有数据离开设备？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Apple HealthKit 层</strong></td>
+                <td>仅申请 <code>stepCount</code> 与 <code>pushCount</code> <strong>只读权限</strong>，按日聚合查询（Release 版在谓词层本地过滤手动录入样本）</td>
+                <td><strong>零上传。</strong> 原始健康计数仅在本地内存运算。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 生存模拟引擎层</strong></td>
+                <td>确定性哈希极地气候模型、整小时离线耗卡/补水/腐败结算与标签合成全部在本地 Swift 引擎完成</td>
+                <td><strong>零网络依赖。</strong> 开启飞行模式依然 100% 可玩。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 本地原子存档层</strong></td>
+                <td>采用 JSON 编码与原子文件替换写入沙盒 <code>Application Support/WildStep.json</code>，支持损坏备份恢复</td>
+                <td><strong>完全留在本地沙盒。</strong></td>
+              </tr>
+              <tr>
+                <td><strong>4. 个人 iCloud 同步层</strong></td>
+                <td>可选通过你个人的 <strong>Apple CloudKit 私有容器</strong>跨设备同步永久档案；付费权益仅以本机 StoreKit 2 验签为准</td>
+                <td>加密存于你的个人 iCloud，<strong>开发者无权访问</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>5. 可选好友周榜层</strong></td>
+                <td>主动启用后仅用匿名邀请码（<code>WILD-...</code>）在 CloudKit 同步昵称、存活天数、周积分与 25 kcal 篝火加油</td>
+                <td><strong>绝不包含原始步数/健康数据。</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>100% 由你掌控的数据主权</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>随时撤销健康授权</h3>
+            <p>随时可在 <em>iOS 设置 &gt; 健康 &gt; 数据访问与设备 &gt; WildStep</em> 关闭读取权限，应用不会闪退或强制锁死界面。</p>
+          </div>
+          <div class="card">
+            <h3>没有账号，就没有撞库泄露</h3>
+            <p>不收邮箱、不绑手机、不设密码——从源头消除用户数据库泄露或被转卖的可能。</p>
+          </div>
+          <div class="card">
+            <h3>一键彻底抹除本地与云端</h3>
+            <p>卸载 App 即可永久清除本地沙盒存档；如需清除云端档案，前往 <em>iOS 设置 &gt; [你的姓名] &gt; iCloud &gt; 管理储存空间 &gt; WildStep &gt; 删除数据</em> 即可。</p>
+          </div>
+          <div class="card">
+            <h3>纯 Apple 官方支付通道</h3>
+            <p>7 天免费试用、6 人家人共享年付与终身买断均由 Apple StoreKit 2 原生处理，我们绝不触碰任何支付卡信息。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+          <h3>WildStep 真的没有任何后台服务器吗？</h3>
+          <p>真的没有。WildStep 是纯原生 SwiftUI 单机优先应用，所有生存结算、事件与 60 段三语短波电台音频全部内置于安装包本地；可选云同步完全托管在 Apple 官方 CloudKit。</p>
+        </div>
+        <div class="faq-item">
+          <h3>WildStep 会往我的「苹果健康」里写入数据吗？</h3>
+          <p>不会。WildStep 仅请求步数与轮椅推行的「读取」权限，零写入权限，绝不污染你的苹果健康记录。</p>
+        </div>
+        <div class="faq-item">
+          <h3>坐飞机或在没有信号的户外荒野能玩吗？</h3>
+          <p>完全可以！探索、打猎、凿冰、73 道合成配方、13 张知识卡与营地音效全部支持纯离线运行。</p>
+        </div>
+        <div class="faq-item">
+          <h3>如果有隐私或支持问题如何联系开发者？</h3>
+          <p>欢迎随时发送邮件至 support@wildstepapp.com。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>核心专题与交互工具</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../../zh/loadout-simulator/">
+            <div>
+              <span class="hub-card-tag">纯前端交互工具</span>
+              <h3>5 件开局工具配置模拟器</h3>
+              <p>实时计算 14 选 5 随身负重耗卡、储水上限与三大大师挑战短板。</p>
+            </div>
+            <span class="hub-card-arrow">打开模拟器 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">横向对比</span>
+              <h3>WalkScape 替代推荐</h3>
+              <p>30 天离线写实极地求生 vs. 在线奇幻刷级 MMORPG。</p>
+            </div>
+            <span class="hub-card-arrow">查看深度对比 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">无障碍设计</span>
+              <h3>轮椅双轨 HealthKit</h3>
+              <p>步行步数与轮椅推动计数 1:1 原生平等转化。</p>
+            </div>
+            <span class="hub-card-arrow">了解双轨机制 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">居家运动</span>
+              <h3>无 GPS 室内走步机专题</h3>
+              <p>零定位耗电，内置纯 iPhone 携带 +25% 室内步数补偿。</p>
+            </div>
+            <span class="hub-card-arrow">查看室内指南 →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep: Move &amp; Survive. | <a href="../../zh/">首页</a> | <a href="../../pricing/">价格</a> | <a href="../../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

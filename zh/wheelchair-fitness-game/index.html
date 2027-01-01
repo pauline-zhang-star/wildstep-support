@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>支持轮椅推行的 iOS 健身求生游戏（Apple HealthKit 双轨）— WildStep</title>
+  <meta name="description" content="WildStep: Move & Survive 原生接入 Apple HealthKit 步行步数（stepCount）与轮椅推动计数（pushCount），1:1 平等转化为 30 天极地荒野探索行动力，无 GPS 限制，纯本地隐私。" />
+  <link rel="canonical" href="https://wildstepapp.com/zh/wheelchair-fitness-game/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/wheelchair-fitness-game/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="支持轮椅推行的 iOS 健身求生游戏（Apple HealthKit 双轨）— WildStep" />
+  <meta property="og:description" content="WildStep: Move & Survive 原生接入 Apple HealthKit 步行步数（stepCount）与轮椅推动计数（pushCount），1:1 平等转化为 30 天极地荒野探索行动力，无 GPS 限制，纯本地隐私。" />
+  <meta property="og:url" content="https://wildstepapp.com/zh/wheelchair-fitness-game/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wildstepapp.com/zh/wheelchair-fitness-game/#webpage",
+      "url": "https://wildstepapp.com/zh/wheelchair-fitness-game/",
+      "name": "支持轮椅推行的 iOS 健身求生游戏（Apple HealthKit 双轨）— WildStep",
+      "description": "WildStep: Move & Survive 原生接入 Apple HealthKit 步行步数（stepCount）与轮椅推动计数（pushCount），1:1 平等转化为 30 天极地荒野探索行动力，无 GPS 限制，纯本地隐私。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/zh/wheelchair-fitness-game/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "如何开启轮椅推动计数同步？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在 iPhone 打开 Watch 应用 > 健康 > 健康详细信息，将「轮椅」设为「是」，并在首次进入 WildStep（或系统设置 > 健康 > WildStep）开启「轮椅推行次数」读取权限即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "游戏内需要手动切换“轮椅模式”吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。WildStep 每次同步都会自动汇总步数与轮椅推动计数，无缝 1:1 转化为探索步数银行。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "在室内推行轮椅也能玩吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全可以。WildStep 零 GPS 依赖，不要求户外位移，室内日常推行全部计入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "开启好友周榜会泄露我的轮椅或健康数据吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝不会。好友系统仅通过你个人的 Apple CloudKit 同步昵称、生存天数与周积分快照，原始 HealthKit 数据永远保留在本地设备。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../../zh/">WildStep: Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../../zh/">首页</a>
+        <a href="../../pricing/">价格</a>
+        <a href="../../wheelchair-fitness-game/">EN</a>
+        <a href="../../fr/wheelchair-fitness-game/">FR</a>
+        <a href="../../zh/wheelchair-fitness-game/" class="active">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">轮椅无障碍 • Apple HealthKit 双轨引擎</span>
+        <h1>把轮椅推行与步行步数放在完全平等的一等公民位置。</h1>
+        <p>绝大多数计步游戏只认步行步数，把轮椅使用者挡在门外。<strong>WildStep: Move &amp; Survive</strong> 在底层同时读取 Apple HealthKit 的 <code>pushCount</code>（轮椅推动）与 <code>stepCount</code>（步数），配合 Apple Watch 轮椅模式即可 1:1 体验完整的 30 天极地荒野求生。</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">前往 App Store 免费下载（含 7 天试用）</a>
+      </section>
+
+      <div class="ws-callout">
+        <strong>原生双轨，而非妥协开关：</strong> WildStep 在同一次 HealthKit 日汇总查询中并行读取 <code>HKQuantityType(.pushCount)</code> 与 <code>HKQuantityType(.stepCount)</code>。1 次轮椅推动 = 1 点探索行动力，没有次等模式，也没有被隔离的排行榜。
+      </div>
+
+      <section class="section">
+        <h2>双轨 HealthKit 无障碍设计细节</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Apple Watch 轮椅推动自动同步</h3>
+            <p>开启 Apple Watch 的「轮椅」健康设置后，手表记录的每一次推动都会通过昨天+今天自然日差值自动补记入账，不怕蓝牙延迟回写。</p>
+          </div>
+          <div class="card">
+            <h3>完全一致的探索与合成深度</h3>
+            <p>营地周边（500）、碎石河滩（1,500）、废弃林道（3,000）与幽深树林（4,000）：73 道合成配方、凿冰钓鱼、弓猎林鹿与 30 天极地徽章完全一致。</p>
+          </div>
+          <div class="card">
+            <h3>零 GPS，告别无障碍死角</h3>
+            <p>LBS 地图游戏常把目标刷在台阶、泥地或陡坡上。WildStep 不使用任何 GPS 定位——居家室内、无障碍走廊、办公区或康复训练馆都能畅玩。</p>
+          </div>
+          <div class="card">
+            <h3>尊重肩臂恢复的零步数微操</h3>
+            <p>轮椅出行需要合理安排肩臂休息。零推行休息日里，你依然可以烘烤湿柴、围炉烤火、巡检防熊绳结，或在 20:00–21:00 收听极地短波电台，绝不断签惩罚。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>系统级辅助功能与隐私保障</h2>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>特性维度</th>
+                <th>WildStep 实际实现</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HealthKit 权限范围</strong></td>
+                <td>仅申请 <code>stepCount</code>（步数）与 <code>pushCount</code>（轮椅推动）<strong>只读权限</strong>，零写入、零定位</td>
+              </tr>
+              <tr>
+                <td><strong>视觉与动态舒适度</strong></td>
+                <td>适配 iOS 动态字体（含 AX 大字号布局优化）并遵循系统<strong>减弱动态效果（Reduce Motion）</strong>设置</td>
+              </tr>
+              <tr>
+                <td><strong>低消耗营地杂务</strong></td>
+                <td>每日最多 3 次低成本营地杂务（清雪修棚、门前拾柴、雪坡寻踪 +18% 食物掉落、铲雪备水、巡视近处套索）</td>
+              </tr>
+              <tr>
+                <td><strong>100% 本地隐私</strong></td>
+                <td>无开发者服务器，原始轮椅推行与健康数据绝不离开你的 iPhone（App Store 隐私标签：未收集数据）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+          <h3>如何开启轮椅推动计数同步？</h3>
+          <p>在 iPhone 打开 Watch 应用 > 健康 > 健康详细信息，将「轮椅」设为「是」，并在首次进入 WildStep（或系统设置 > 健康 > WildStep）开启「轮椅推行次数」读取权限即可。</p>
+        </div>
+        <div class="faq-item">
+          <h3>游戏内需要手动切换“轮椅模式”吗？</h3>
+          <p>不需要。WildStep 每次同步都会自动汇总步数与轮椅推动计数，无缝 1:1 转化为探索步数银行。</p>
+        </div>
+        <div class="faq-item">
+          <h3>在室内推行轮椅也能玩吗？</h3>
+          <p>完全可以。WildStep 零 GPS 依赖，不要求户外位移，室内日常推行全部计入。</p>
+        </div>
+        <div class="faq-item">
+          <h3>开启好友周榜会泄露我的轮椅或健康数据吗？</h3>
+          <p>绝不会。好友系统仅通过你个人的 Apple CloudKit 同步昵称、生存天数与周积分快照，原始 HealthKit 数据永远保留在本地设备。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>核心专题与交互工具</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../../zh/loadout-simulator/">
+            <div>
+              <span class="hub-card-tag">纯前端交互工具</span>
+              <h3>5 件开局工具配置模拟器</h3>
+              <p>实时计算 14 选 5 随身负重耗卡、储水上限与三大大师挑战短板。</p>
+            </div>
+            <span class="hub-card-arrow">打开模拟器 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">横向对比</span>
+              <h3>WalkScape 替代推荐</h3>
+              <p>30 天离线写实极地求生 vs. 在线奇幻刷级 MMORPG。</p>
+            </div>
+            <span class="hub-card-arrow">查看深度对比 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">居家运动</span>
+              <h3>无 GPS 室内走步机专题</h3>
+              <p>零定位耗电，内置纯 iPhone 携带 +25% 室内步数补偿。</p>
+            </div>
+            <span class="hub-card-arrow">查看室内指南 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">隐私架构</span>
+              <h3>零服务器本地隐私</h3>
+              <p>App Store「未收集数据」五层本地优先架构解析。</p>
+            </div>
+            <span class="hub-card-arrow">查看隐私架构 →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep: Move &amp; Survive. | <a href="../../zh/">首页</a> | <a href="../../pricing/">价格</a> | <a href="../../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

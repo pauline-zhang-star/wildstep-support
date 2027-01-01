@@ -195,6 +195,8 @@
       color: var(--muted); font-size: 0.88rem; text-align: center;
     }
   </style>
+  <link rel="stylesheet" href="../assets/site-widgets.css" />
+  <script src="../assets/loadout-simulator.js" defer></script>
 </head>
 <body>
   <div class="container">
@@ -204,6 +206,7 @@
         <a href="../">EN</a>
         <a href="../fr/">FR</a>
         <a href="./" class="active">中文</a>
+        <a href="./loadout-simulator/">配装模拟</a>
         <a href="../pricing/">价格</a>
       </nav>
     </header>
@@ -319,6 +322,52 @@
             <h3>轮椅双轨与零服务器隐私</h3>
             <p>原生将步行步数与轮椅推动计数作为平等的一等输入。没有外部开发者服务器、无需注册账号、无广告无追踪，健康数据永远留在设备本地；存档原子写入本地并可选个人 Apple iCloud 私有同步。</p>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="simulator">
+        <h2>5 件开局工具生存配置模拟器（纯前端交互）</h2>
+        <p style="color: var(--muted); margin-bottom: 20px; max-width: 780px;">
+          基于游戏真实引擎数值，从 14 项荒野装备中点选开局配装，实时计算随身负重耗卡（+12 kcal/h/kg）、储水上限、&lt;&minus;5&deg;C 破冰能力及三大大师挑战短板。<a href="./loadout-simulator/">打开独立模拟器专页 &rarr;</a>
+        </p>
+        <div data-wildstep-loadout-sim data-lang="zh"></div>
+      </section>
+
+      <section class="section" id="guides">
+        <h2>四大核心专题深度解析</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="./walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">横向对比</span>
+              <h3>WalkScape 替代推荐</h3>
+              <p>有始有终的 30 天离线写实极地求生 vs. 奇幻在线刷级 MMORPG 与打卡焦虑计步软件。</p>
+            </div>
+            <span class="hub-card-arrow">查看深度对比 &rarr;</span>
+          </a>
+          <a class="hub-card" href="./wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">无障碍设计</span>
+              <h3>轮椅双轨 HealthKit 引擎</h3>
+              <p>原生 1:1 并行读取 Apple Watch 轮椅推行与步行步数，零 GPS 障碍与零步数恢复微操。</p>
+            </div>
+            <span class="hub-card-arrow">了解双轨机制 &rarr;</span>
+          </a>
+          <a class="hub-card" href="./indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">居家运动</span>
+              <h3>无 GPS 室内走步机 / 跑步机</h3>
+              <p>彻底告别后台定位耗电，办公桌下走步机绝配，内置纯 iPhone 携带 +25% 室内步数补偿。</p>
+            </div>
+            <span class="hub-card-arrow">查看室内指南 &rarr;</span>
+          </a>
+          <a class="hub-card" href="./local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">隐私架构</span>
+              <h3>零服务器本地隐私架构</h3>
+              <p>App Store「未收集数据」认证：五层本地优先工程架构、原子存档与个人私有 CloudKit。</p>
+            </div>
+            <span class="hub-card-arrow">查看隐私架构 &rarr;</span>
+          </a>
         </div>
       </section>
 

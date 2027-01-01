@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeu iOS pour tapis de marche & tapis de course sans GPS — WildStep</title>
+  <meta name="description" content="Rentabilisez vos pas sur tapis de marche de bureau (walking pad), tapis de course ou en appartement : WildStep n’utilise aucun GPS, économise votre batterie et inclut un bonus +25 % sur iPhone seul." />
+  <link rel="canonical" href="https://wildstepapp.com/fr/indoor-walking-game-no-gps/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/indoor-walking-game-no-gps/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/indoor-walking-game-no-gps/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/indoor-walking-game-no-gps/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/indoor-walking-game-no-gps/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jeu iOS pour tapis de marche & tapis de course sans GPS — WildStep" />
+  <meta property="og:description" content="Rentabilisez vos pas sur tapis de marche de bureau (walking pad), tapis de course ou en appartement : WildStep n’utilise aucun GPS, économise votre batterie et inclut un bonus +25 % sur iPhone seul." />
+  <meta property="og:url" content="https://wildstepapp.com/fr/indoor-walking-game-no-gps/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wildstepapp.com/fr/indoor-walking-game-no-gps/#webpage",
+      "url": "https://wildstepapp.com/fr/indoor-walking-game-no-gps/",
+      "name": "Jeu iOS pour tapis de marche & tapis de course sans GPS — WildStep",
+      "description": "Rentabilisez vos pas sur tapis de marche de bureau (walking pad), tapis de course ou en appartement : WildStep n’utilise aucun GPS, économise votre batterie et inclut un bonus +25 % sur iPhone seul.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/fr/indoor-walking-game-no-gps/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "WildStep fonctionne-t-il sur un tapis de marche sous bureau (walking pad) ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, à 100 %. Comme WildStep lit le podomètre Apple HealthKit sans jamais utiliser le GPS, la marche sur place est intégralement prise en compte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi l’application ne demande-t-elle jamais la localisation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Par choix architectural : WildStep ne contient aucun code GPS, protégeant votre batterie et l’adresse de votre domicile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment fonctionne le bonus +25 % sans Apple Watch ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si les échantillons HealthKit proviennent uniquement de l’iPhone (sans montre connectée ni poussées fauteuil), un multiplicateur de 1,25× est appliqué."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la limite de la réserve de pas ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La banque active plafonne à 20 000 pas prêts à dépenser, mais tout surplus continue d’alimenter vos pas à vie pour débloquer les 13 fiches de survie."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../../fr/">WildStep : Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../../fr/">Accueil</a>
+        <a href="../../pricing/">Tarifs</a>
+        <a href="../../indoor-walking-game-no-gps/">EN</a>
+        <a href="../../fr/indoor-walking-game-no-gps/" class="active">FR</a>
+        <a href="../../zh/indoor-walking-game-no-gps/">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">Sans GPS • Tapis de marche & intérieur</span>
+        <h1>Transformez vos pas sur tapis de marche ou en intérieur en expédition polaire — sans aucun GPS.</h1>
+        <p>Les jeux géolocalisés pénalisent la marche en intérieur : 8 000 pas sur un walking pad sous votre bureau ne déplacent pas votre avatar d’un mètre. <strong>WildStep : Move &amp; Survive</strong> n’utilise jamais le GPS — chaque pas intérieur nourrit votre survie.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">Essayer gratuitement 7 jours sur iOS</a>
+      </section>
+
+      <div class="ws-callout">
+        <strong>Bonus intérieur vérifié dans le code :</strong> Vous marchez uniquement avec votre iPhone en poche (sans Apple Watch) ? Le module <code>StepDeltaTracker</code> applique automatiquement <strong>+25 % de compensation</strong> sur vos pas pour compenser les moments où le téléphone reste posé sur une table.
+      </div>
+
+      <section class="section">
+        <h2>Pourquoi WildStep est idéal pour le télétravail et l’hiver</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Zéro GPS, zéro batterie gaspillée</h3>
+            <p>WildStep ne demande jamais l’accès à votre position. Aucune trace GPS de votre domicile ou bureau, et aucune surchauffe en arrière-plan.</p>
+          </div>
+          <div class="card">
+            <h3>Sessions courtes entre deux réunions</h3>
+            <p>Marchez pendant un appel, puis prenez 90 secondes au camp pour dépenser 1 500 pas à la rivière gelée ou 4 000 pas en forêt profonde.</p>
+          </div>
+          <div class="card">
+            <h3>Compensation +25 % iPhone seul</h3>
+            <p>Lorsqu’aucune Apple Watch n’est détectée dans Apple Santé, WildStep multiplie automatiquement vos pas par 1,25&times;.</p>
+          </div>
+          <div class="card">
+            <h3>Rattrapage automatique Apple Watch</h3>
+            <p>WildStep compare les totaux calendaires d’hier et d’aujourd’hui : dès que votre montre synchronise vos pas de tapis de course, le différentiel est crédité.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Ce qu’une séance en intérieur débloque dans WildStep</h2>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Séance en intérieur</th>
+                <th>Pas estimés</th>
+                <th>Actions possibles dans WildStep</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>10 min de marche matinale</strong></td>
+                <td>500 – 1 000 pas</td>
+                <td>Explorer les <strong>Abords du camp</strong> (500) pour amadou, baies et aiguilles de pin</td>
+              </tr>
+              <tr>
+                <td><strong>20 min sur walking pad en appel</strong></td>
+                <td>1 500 – 2 000 pas</td>
+                <td>Aller à la <strong>Berge de gravier</strong> (1 500) pour casser la glace (&lt; &minus;5 &deg;C), puiser l’eau et pêcher</td>
+              </tr>
+              <tr>
+                <td><strong>35 min sur tapis de course</strong></td>
+                <td>3 000 – 4 000 pas</td>
+                <td>Fouiller la <strong>Route forestière</strong> (3 000) ou poser des collets en <strong>Forêt profonde</strong> (4 000)</td>
+              </tr>
+              <tr>
+                <td><strong>Journée active complète</strong></td>
+                <td>5 500 – 7 000+ pas</td>
+                <td>Tenir le rythme polaire conseillé (5 500 Standard / 7 000 Hiver éclair) + chasse à l’arc (500–1 000)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Questions fréquentes</h2>
+        <div class="faq-item">
+          <h3>WildStep fonctionne-t-il sur un tapis de marche sous bureau (walking pad) ?</h3>
+          <p>Oui, à 100 %. Comme WildStep lit le podomètre Apple HealthKit sans jamais utiliser le GPS, la marche sur place est intégralement prise en compte.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Pourquoi l’application ne demande-t-elle jamais la localisation ?</h3>
+          <p>Par choix architectural : WildStep ne contient aucun code GPS, protégeant votre batterie et l’adresse de votre domicile.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Comment fonctionne le bonus +25 % sans Apple Watch ?</h3>
+          <p>Si les échantillons HealthKit proviennent uniquement de l’iPhone (sans montre connectée ni poussées fauteuil), un multiplicateur de 1,25× est appliqué.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Quelle est la limite de la réserve de pas ?</h3>
+          <p>La banque active plafonne à 20 000 pas prêts à dépenser, mais tout surplus continue d’alimenter vos pas à vie pour débloquer les 13 fiches de survie.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Guides thématiques & simulateur interactif</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../../fr/loadout-simulator/">
+            <div>
+              <span class="hub-card-tag">Outil interactif</span>
+              <h3>Simulateur des 5 outils</h3>
+              <p>Testez les 14 équipements, le poids du sac et les défis Maître.</p>
+            </div>
+            <span class="hub-card-arrow">Ouvrir le simulateur →</span>
+          </a>
+          <a class="hub-card" href="../../fr/walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparatif</span>
+              <h3>Alternative à WalkScape</h3>
+              <p>Survie polaire hors ligne de 30 jours face au grind MMORPG en ligne.</p>
+            </div>
+            <span class="hub-card-arrow">Lire le comparatif →</span>
+          </a>
+          <a class="hub-card" href="../../fr/wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">Accessibilité</span>
+              <h3>Double voie fauteuil</h3>
+              <p>Prise en charge native 1:1 des poussées HealthKit et des pas.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’accessibilité →</span>
+          </a>
+          <a class="hub-card" href="../../fr/local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">Vie privée</span>
+              <h3>Architecture zéro serveur</h3>
+              <p>Traitement HealthKit 100 % local et synchronisation CloudKit privée.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’architecture →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep : Move &amp; Survive. | <a href="../../fr/">Accueil</a> | <a href="../../pricing/">Tarifs</a> | <a href="../../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

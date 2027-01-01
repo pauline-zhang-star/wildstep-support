@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 件开局工具生存配置模拟器（14 选 5）— WildStep 极地荒野求生</title>
+  <meta name="description" content="纯前端交互式 WildStep 开局配装模拟器：基于游戏真实引擎数值，实时计算 14 选 5 随身负重耗卡（kcal/h）、储水上限、荤饵循环与零下 40°C 凿冰抗寒短板，支持三大高难大师挑战规则。" />
+  <link rel="canonical" href="https://wildstepapp.com/zh/loadout-simulator/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/loadout-simulator/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/loadout-simulator/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/loadout-simulator/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/loadout-simulator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="5 件开局工具生存配置模拟器（14 选 5）— WildStep 极地荒野求生" />
+  <meta property="og:description" content="纯前端交互式 WildStep 开局配装模拟器：基于游戏真实引擎数值，实时计算 14 选 5 随身负重耗卡（kcal/h）、储水上限、荤饵循环与零下 40°C 凿冰抗寒短板，支持三大高难大师挑战规则。" />
+  <meta property="og:url" content="https://wildstepapp.com/zh/loadout-simulator/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://wildstepapp.com/zh/loadout-simulator/#webpage",
+      "url": "https://wildstepapp.com/zh/loadout-simulator/",
+      "name": "5 件开局工具生存配置模拟器（14 选 5）— WildStep 极地荒野求生",
+      "description": "纯前端交互式 WildStep 开局配装模拟器：基于游戏真实引擎数值，实时计算 14 选 5 随身负重耗卡（kcal/h）、储水上限、荤饵循环与零下 40°C 凿冰抗寒短板，支持三大高难大师挑战规则。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      },
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (Browser)"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/zh/loadout-simulator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "模拟器里的重量和加成跟 iOS 游戏里完全一致吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100% 一致。从 0.08 kg 的打火石到 0.95 kg 猎弓（外加附赠 5 支木箭共 0.25 kg）、带盖铁锅与空水壶各 +2 储水上限，以及三大大师挑战规则均直接提取自当前版本代码与 JSON 配置。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "新手第一局推荐哪 5 件开局工具？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最稳健的首局组合是：打火石 + 带盖铁锅 + 手斧 + 鱼线鱼钩组 + 折叠刀。既能稳定生火、煮水省 30% 热量、低于 −5°C 凿冰不断水，又能激活「烤鱼/风干鱼肉每次白送 1 份荤饵」的永动垂钓循环。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "大师挑战「无火开局」禁选打火石后怎么生火？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "带上「一捆伞绳」（提供绳索标签），配合探索拾取的木材与引火物，通过「钻木取火」知识卡配方（消耗 100 kcal，保留木材与绳索）即可点燃篝火。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+  <script src="../../assets/loadout-simulator.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../../zh/">WildStep: Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../../zh/">首页</a>
+        <a href="../../pricing/">价格</a>
+        <a href="../../loadout-simulator/">EN</a>
+        <a href="../../fr/loadout-simulator/">FR</a>
+        <a href="../../zh/loadout-simulator/" class="active">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">纯前端交互工具 • 100% 同步游戏真实引擎数值</span>
+        <h1>5 件开局工具生存配置模拟器</h1>
+        <p>每局 WildStep 都从空背包、空仓库、2,500 kcal 热量与 100 点水分开始。在下方 14 项真实荒野装备中自由点选，实时推演随身负重耗卡、储水上限、破冰能力与大师模式配装短板。</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">在 iOS 游戏内实测这套配装</a>
+      </section>
+
+      <section class="section" style="border-top: 0; padding-top: 12px;">
+        <div data-wildstep-loadout-sim data-lang="zh"></div>
+      </section>
+
+      <section class="section">
+        <h2>配装背后的真实引擎结算机制</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>随身重量 = 每小时持续耗卡</h3>
+            <p>留在「背包」里的物品每公斤每小时额外消耗 <strong>+12 kcal</strong> 与 <strong>+0.2 水分</strong>。开局进营地后，第一时间把铁锅、羊毛毯、多余细铁丝存入「营地仓库」，即可立省这部分持续负重消耗！</p>
+          </div>
+          <div class="card">
+            <h3>合成台智能保留贵重工具</h3>
+            <p>WildStep 的标签合成引擎会自动保护非消耗工具（打火石、铁锅、折叠刀、工具钳、手锯、手斧、钓具、猎弓），仅扣除木材、引火物或细铁丝等耗材。</p>
+          </div>
+          <div class="card">
+            <h3>&minus;5&deg;C 河滩封冻破冰线</h3>
+            <p>气温跌破 &minus;5&deg;C 后，前往碎石河滩取水必须背包携带有破冰能力的<strong>手斧</strong>；若开局未带手斧，则需提前搜集石材与绳木合成「简易石斧」。</p>
+          </div>
+          <div class="card">
+            <h3>一键生成配装分享链接</h3>
+            <p>点击面板右下角<strong>复制配装链接</strong>，即可把当前挑战模式与所选装备编码为网址参数（<code>?mode=...&amp;gear=...</code>），方便收藏或分享给好友切磋。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+          <h3>模拟器里的重量和加成跟 iOS 游戏里完全一致吗？</h3>
+          <p>100% 一致。从 0.08 kg 的打火石到 0.95 kg 猎弓（外加附赠 5 支木箭共 0.25 kg）、带盖铁锅与空水壶各 +2 储水上限，以及三大大师挑战规则均直接提取自当前版本代码与 JSON 配置。</p>
+        </div>
+        <div class="faq-item">
+          <h3>新手第一局推荐哪 5 件开局工具？</h3>
+          <p>最稳健的首局组合是：打火石 + 带盖铁锅 + 手斧 + 鱼线鱼钩组 + 折叠刀。既能稳定生火、煮水省 30% 热量、低于 −5°C 凿冰不断水，又能激活「烤鱼/风干鱼肉每次白送 1 份荤饵」的永动垂钓循环。</p>
+        </div>
+        <div class="faq-item">
+          <h3>大师挑战「无火开局」禁选打火石后怎么生火？</h3>
+          <p>带上「一捆伞绳」（提供绳索标签），配合探索拾取的木材与引火物，通过「钻木取火」知识卡配方（消耗 100 kcal，保留木材与绳索）即可点燃篝火。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>核心专题与交互工具</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../../zh/walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">横向对比</span>
+              <h3>WalkScape 替代推荐</h3>
+              <p>30 天离线写实极地求生 vs. 在线奇幻刷级 MMORPG。</p>
+            </div>
+            <span class="hub-card-arrow">查看深度对比 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">无障碍设计</span>
+              <h3>轮椅双轨 HealthKit</h3>
+              <p>步行步数与轮椅推动计数 1:1 原生平等转化。</p>
+            </div>
+            <span class="hub-card-arrow">了解双轨机制 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">居家运动</span>
+              <h3>无 GPS 室内走步机专题</h3>
+              <p>零定位耗电，内置纯 iPhone 携带 +25% 室内步数补偿。</p>
+            </div>
+            <span class="hub-card-arrow">查看室内指南 →</span>
+          </a>
+          <a class="hub-card" href="../../zh/local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">隐私架构</span>
+              <h3>零服务器本地隐私</h3>
+              <p>App Store「未收集数据」五层本地优先架构解析。</p>
+            </div>
+            <span class="hub-card-arrow">查看隐私架构 →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep: Move &amp; Survive. | <a href="../../zh/">首页</a> | <a href="../../pricing/">价格</a> | <a href="../../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

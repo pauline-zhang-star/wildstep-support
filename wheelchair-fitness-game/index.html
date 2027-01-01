@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheelchair Accessible Fitness Game on iOS (Apple HealthKit Pushes) — WildStep</title>
+  <meta name="description" content="WildStep: Move & Survive natively reads Apple HealthKit wheelchair pushes (pushCount) alongside walking steps on equal 1:1 footing—turning daily movement into a 30-day polar survival game on iOS & Apple Watch." />
+  <link rel="canonical" href="https://wildstepapp.com/wheelchair-fitness-game/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/wheelchair-fitness-game/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wheelchair Accessible Fitness Game on iOS (Apple HealthKit Pushes) — WildStep" />
+  <meta property="og:description" content="WildStep: Move & Survive natively reads Apple HealthKit wheelchair pushes (pushCount) alongside walking steps on equal 1:1 footing—turning daily movement into a 30-day polar survival game on iOS & Apple Watch." />
+  <meta property="og:url" content="https://wildstepapp.com/wheelchair-fitness-game/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wildstepapp.com/wheelchair-fitness-game/#webpage",
+      "url": "https://wildstepapp.com/wheelchair-fitness-game/",
+      "name": "Wheelchair Accessible Fitness Game on iOS (Apple HealthKit Pushes) — WildStep",
+      "description": "WildStep: Move & Survive natively reads Apple HealthKit wheelchair pushes (pushCount) alongside walking steps on equal 1:1 footing—turning daily movement into a 30-day polar survival game on iOS & Apple Watch.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/wheelchair-fitness-game/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I enable wheelchair push tracking for WildStep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On your iPhone, open the Watch app > Health > Health Details, set Wheelchair to Yes, and grant WildStep read permission for Wheelchair Pushes in Apple Health. WildStep automatically credits pushes alongside steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to switch a special 'wheelchair mode' inside WildStep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WildStep queries both stepCount and pushCount automatically on every sync—your pushes convert 1:1 into exploration energy seamlessly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play indoors without GPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. WildStep never uses GPS or Location Services, so indoor pushing at home, work, or an accessible gym counts completely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my HealthKit wheelchair data shared with anyone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. WildStep has zero external servers and carries the App Store 'Data Not Collected' privacy label. Even if you opt into Friends leaderboards, raw push counts are never shared."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../">WildStep: Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../">Home</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../wheelchair-fitness-game/" class="active">EN</a>
+        <a href="../fr/wheelchair-fitness-game/">FR</a>
+        <a href="../zh/wheelchair-fitness-game/">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">Wheelchair Accessibility • Apple HealthKit Dual-Track</span>
+        <h1>A fitness survival game where wheelchair pushes and walking steps are equal first-class inputs.</h1>
+        <p>Most movement games treat pedometer steps as the only valid human motion. <strong>WildStep: Move &amp; Survive</strong> queries Apple HealthKit’s native <code>pushCount</code> and <code>stepCount</code> side by side—so wheelchair users with Apple Watch enjoy the exact same 30-day polar wilderness experience.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">Download on the App Store (7-Day Free Trial)</a>
+      </section>
+
+      <div class="ws-callout">
+        <strong>Built into the core engine, not bolted on:</strong> WildStep queries <code>HKQuantityType(.pushCount)</code> and <code>HKQuantityType(.stepCount)</code> in the same daily HealthKit pipeline. One wheelchair push equals one exploration energy unit—no toggles, no hidden handicaps, and no separate leaderboard.
+      </div>
+
+      <section class="section">
+        <h2>How Dual-Track Apple HealthKit Integration Works</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>1:1 Apple Watch Push Sync</h3>
+            <p>When Wheelchair Mode is enabled on your Apple Watch, every recorded push in Apple Health syncs automatically into WildStep across yesterday and today—even if your watch syncs hours later.</p>
+          </div>
+          <div class="card">
+            <h3>Identical Expedition Costs</h3>
+            <p>Explore Camp Perimeter (500), Gravel Riverbank (1,500), Abandoned Trail (3,000), and Deep Forest (4,000). Every bushcraft recipe, hunting bow shot, and 30-day polar badge uses the exact same balance.</p>
+          </div>
+          <div class="card">
+            <h3>No Hilly GPS Routes</h3>
+            <p>GPS map games often place objectives on inaccessible stairs, mud trails, or steep curbs. WildStep uses zero GPS—roll indoors, on accessible paths, at home, or at the gym.</p>
+          </div>
+          <div class="card">
+            <h3>Respectful Recovery Days</h3>
+            <p>Shoulder fatigue and recovery days are real. Zero-movement camp rituals (fireside warm-up, wood drying, perimeter check, and nightly shortwave radio) keep your camp thriving without streak penalties.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Accessibility &amp; Privacy Details</h2>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>How WildStep Implements It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HealthKit Data Types</strong></td>
+                <td>Read-only access to <code>HKQuantityTypeIdentifierStepCount</code> &amp; <code>HKQuantityTypeIdentifierPushCount</code></td>
+              </tr>
+              <tr>
+                <td><strong>Visual &amp; Motion Comfort</strong></td>
+                <td>Supports iOS Dynamic Type (including large accessibility text sizes) and honors <strong>Reduce Motion</strong> on camp &amp; onboarding animations</td>
+              </tr>
+              <tr>
+                <td><strong>Low-Energy Camp Chores</strong></td>
+                <td>5 optional low-cost camp chores (max 3/day) like clearing shelter snow, scouting tracks (+18% food drop pass rate), and checking nearby snares</td>
+              </tr>
+              <tr>
+                <td><strong>Zero Health Data Uploads</strong></td>
+                <td>Raw push counts stay strictly in local iPhone memory—never sent to external servers, advertisers, or third parties</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>How do I enable wheelchair push tracking for WildStep?</h3>
+          <p>On your iPhone, open the Watch app > Health > Health Details, set Wheelchair to Yes, and grant WildStep read permission for Wheelchair Pushes in Apple Health. WildStep automatically credits pushes alongside steps.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need to switch a special 'wheelchair mode' inside WildStep?</h3>
+          <p>No. WildStep queries both stepCount and pushCount automatically on every sync—your pushes convert 1:1 into exploration energy seamlessly.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I play indoors without GPS?</h3>
+          <p>Yes. WildStep never uses GPS or Location Services, so indoor pushing at home, work, or an accessible gym counts completely.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my HealthKit wheelchair data shared with anyone?</h3>
+          <p>Never. WildStep has zero external servers and carries the App Store 'Data Not Collected' privacy label. Even if you opt into Friends leaderboards, raw push counts are never shared.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Explore Guides & Interactive Tools</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../loadout-simulator/">
+            <div>
+              <span class="hub-card-tag">Interactive Tool</span>
+              <h3>5-Tool Loadout Simulator</h3>
+              <p>Test 14-pick-5 gear combos, pack burn, water capacity & Master rules.</p>
+            </div>
+            <span class="hub-card-arrow">Launch simulator →</span>
+          </a>
+          <a class="hub-card" href="../walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparison</span>
+              <h3>WalkScape Alternative</h3>
+              <p>Finite 30-day offline bushcraft survival vs. online fantasy RPG grinding.</p>
+            </div>
+            <span class="hub-card-arrow">Read comparison →</span>
+          </a>
+          <a class="hub-card" href="../indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">Indoor Fitness</span>
+              <h3>No-GPS Walking Pad Game</h3>
+              <p>Zero GPS battery drain + 25% iPhone-only indoor step bonus.</p>
+            </div>
+            <span class="hub-card-arrow">See indoor guide →</span>
+          </a>
+          <a class="hub-card" href="../local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">Privacy</span>
+              <h3>Zero-Server Architecture</h3>
+              <p>100% on-device HealthKit processing & private Apple CloudKit sync.</p>
+            </div>
+            <span class="hub-card-arrow">Inspect architecture →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep: Move &amp; Survive. | <a href="../">Home</a> | <a href="../pricing/">Pricing</a> | <a href="../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

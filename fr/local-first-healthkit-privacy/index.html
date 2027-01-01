@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture sans serveur & confidentialité Apple HealthKit — WildStep</title>
+  <meta name="description" content="Découvrez comment WildStep traite vos pas et poussées Apple HealthKit 100 % en local sur votre iPhone : zéro serveur externe, zéro compte, zéro SDK publicitaire et synchronisation Apple CloudKit privée." />
+  <link rel="canonical" href="https://wildstepapp.com/fr/local-first-healthkit-privacy/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/local-first-healthkit-privacy/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/local-first-healthkit-privacy/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/local-first-healthkit-privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/local-first-healthkit-privacy/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Architecture sans serveur & confidentialité Apple HealthKit — WildStep" />
+  <meta property="og:description" content="Découvrez comment WildStep traite vos pas et poussées Apple HealthKit 100 % en local sur votre iPhone : zéro serveur externe, zéro compte, zéro SDK publicitaire et synchronisation Apple CloudKit privée." />
+  <meta property="og:url" content="https://wildstepapp.com/fr/local-first-healthkit-privacy/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wildstepapp.com/fr/local-first-healthkit-privacy/#webpage",
+      "url": "https://wildstepapp.com/fr/local-first-healthkit-privacy/",
+      "name": "Architecture sans serveur & confidentialité Apple HealthKit — WildStep",
+      "description": "Découvrez comment WildStep traite vos pas et poussées Apple HealthKit 100 % en local sur votre iPhone : zéro serveur externe, zéro compte, zéro SDK publicitaire et synchronisation Apple CloudKit privée.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/fr/local-first-healthkit-privacy/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "WildStep utilise-t-il un serveur backend caché ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. L’application est 100 % native SwiftUI sans serveur développeur ; seule l’infrastructure Apple CloudKit est utilisée si vous activez iCloud."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WildStep peut-il écrire ou modifier des données dans Apple Santé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. WildStep demande uniquement un accès en lecture aux pas et aux poussées en fauteuil roulant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je jouer en avion ou en pleine nature sans réseau ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui ! Exploration, chasse, artisanat, 13 fiches de survie et 60 bulletins radio intégrés fonctionnent entièrement hors ligne."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment contacter le développeur pour une question de confidentialité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "À tout moment par e-mail à support@wildstepapp.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../../fr/">WildStep : Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../../fr/">Accueil</a>
+        <a href="../../pricing/">Tarifs</a>
+        <a href="../../local-first-healthkit-privacy/">EN</a>
+        <a href="../../fr/local-first-healthkit-privacy/" class="active">FR</a>
+        <a href="../../zh/local-first-healthkit-privacy/">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">Architecture Zéro Serveur • App Store : Aucune donnée collectée</span>
+        <h1>Vos données de santé appartiennent à votre iPhone — pas au serveur d’un studio.</h1>
+        <p>Trop d’applications fitness exigent un compte e-mail, envoient vos déplacements minute par minute dans le cloud et intègrent des traqueurs publicitaires. <strong>WildStep : Move &amp; Survive</strong> a été conçu avec <strong>zéro serveur externe</strong>.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">Télécharger WildStep (Sans création de compte)</a>
+      </section>
+
+      <div class="ws-callout">
+        <strong>Étiquette confidentialité App Store — Aucune donnée collectée :</strong> WildStep n’embarque aucun SDK d’analyse tiers, aucun identifiant publicitaire (IDFA) et aucun serveur API exploité par le développeur.
+      </div>
+
+      <section class="section">
+        <h2>L’architecture Local-First de WildStep couche par couche</h2>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Couche</th>
+                <th>Fonctionnement technique</th>
+                <th>Ce qui quitte l’iPhone</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Apple HealthKit</strong></td>
+                <td>Lecture seule (<code>stepCount</code> et <code>pushCount</code>) par agrégat quotidien ; filtrage local des saisies manuelles en version Release</td>
+                <td><strong>Rien.</strong> Les compteurs bruts restent en mémoire locale.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Moteur de survie</strong></td>
+                <td>Météo polaire déterministe, bilan horaire hors ligne et artisanat exécutés nativement en Swift sur l’appareil</td>
+                <td><strong>Rien.</strong> Jouable à 100 % en mode Avion.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Sauvegarde locale</strong></td>
+                <td>Écriture JSON atomique (<code>WildStep.json</code>) dans le bac à sable iOS <code>Application Support</code></td>
+                <td><strong>Rien</strong> hors sauvegarde iOS personnelle.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Synchronisation iCloud</strong></td>
+                <td>Synchronisation optionnelle via votre <strong>conteneur privé Apple CloudKit</strong> ; StoreKit 2 vérifie les achats localement</td>
+                <td>Chiffré dans votre iCloud personnel — <strong>inaccessible au développeur</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Amis (optionnel)</strong></td>
+                <td>Code ami anonyme (<code>WILD-...</code>) partageant uniquement pseudonyme, jours survécus, score hebdo et encouragements (+25 kcal)</td>
+                <td><strong>Jamais vos données Santé.</strong> Uniquement le score choisi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Contrôle total et suppression immédiate</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Révocation HealthKit à tout moment</h3>
+            <p>Coupez l’accès en un geste dans <em>Réglages iOS &gt; Santé &gt; Accès aux données &gt; WildStep</em>.</p>
+          </div>
+          <div class="card">
+            <h3>Aucun compte à supprimer</h3>
+            <p>Sans e-mail ni mot de passe demandés, aucune base de données client externe ne stocke votre identité.</p>
+          </div>
+          <div class="card">
+            <h3>Effacement local &amp; iCloud</h3>
+            <p>Désinstaller l’app supprime instantanément la sauvegarde locale ; les données iCloud se suppriment dans <em>Réglages &gt; iCloud &gt; Gérer le stockage &gt; WildStep</em>.</p>
+          </div>
+          <div class="card">
+            <h3>Paiements gérés par Apple</h3>
+            <p>Essai 7 jours, Partage familial et achat à vie passent exclusivement par Apple StoreKit 2.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Questions fréquentes</h2>
+        <div class="faq-item">
+          <h3>WildStep utilise-t-il un serveur backend caché ?</h3>
+          <p>Non. L’application est 100 % native SwiftUI sans serveur développeur ; seule l’infrastructure Apple CloudKit est utilisée si vous activez iCloud.</p>
+        </div>
+        <div class="faq-item">
+          <h3>WildStep peut-il écrire ou modifier des données dans Apple Santé ?</h3>
+          <p>Non. WildStep demande uniquement un accès en lecture aux pas et aux poussées en fauteuil roulant.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Puis-je jouer en avion ou en pleine nature sans réseau ?</h3>
+          <p>Oui ! Exploration, chasse, artisanat, 13 fiches de survie et 60 bulletins radio intégrés fonctionnent entièrement hors ligne.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Comment contacter le développeur pour une question de confidentialité ?</h3>
+          <p>À tout moment par e-mail à support@wildstepapp.com.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Guides thématiques & simulateur interactif</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../../fr/loadout-simulator/">
+            <div>
+              <span class="hub-card-tag">Outil interactif</span>
+              <h3>Simulateur des 5 outils</h3>
+              <p>Testez les 14 équipements, le poids du sac et les défis Maître.</p>
+            </div>
+            <span class="hub-card-arrow">Ouvrir le simulateur →</span>
+          </a>
+          <a class="hub-card" href="../../fr/walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparatif</span>
+              <h3>Alternative à WalkScape</h3>
+              <p>Survie polaire hors ligne de 30 jours face au grind MMORPG en ligne.</p>
+            </div>
+            <span class="hub-card-arrow">Lire le comparatif →</span>
+          </a>
+          <a class="hub-card" href="../../fr/wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">Accessibilité</span>
+              <h3>Double voie fauteuil</h3>
+              <p>Prise en charge native 1:1 des poussées HealthKit et des pas.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’accessibilité →</span>
+          </a>
+          <a class="hub-card" href="../../fr/indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">Marche intérieure</span>
+              <h3>Jeu sans GPS (Walking Pad)</h3>
+              <p>Zéro GPS, zéro batterie gaspillée et bonus +25 % iPhone seul.</p>
+            </div>
+            <span class="hub-card-arrow">Guide intérieur →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep : Move &amp; Survive. | <a href="../../fr/">Accueil</a> | <a href="../../pricing/">Tarifs</a> | <a href="../../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

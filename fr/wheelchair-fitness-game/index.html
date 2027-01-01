@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeu iOS accessible en fauteuil roulant (Apple HealthKit) — WildStep</title>
+  <meta name="description" content="WildStep : Move & Survive lit nativement les poussées en fauteuil roulant (pushCount) et les pas dans Apple HealthKit à égalité 1:1 pour une survie polaire de 30 jours sur iPhone et Apple Watch." />
+  <link rel="canonical" href="https://wildstepapp.com/fr/wheelchair-fitness-game/" />
+
+  <link rel="alternate" hreflang="en" href="https://wildstepapp.com/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="fr" href="https://wildstepapp.com/fr/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="zh" href="https://wildstepapp.com/zh/wheelchair-fitness-game/" />
+  <link rel="alternate" hreflang="x-default" href="https://wildstepapp.com/wheelchair-fitness-game/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jeu iOS accessible en fauteuil roulant (Apple HealthKit) — WildStep" />
+  <meta property="og:description" content="WildStep : Move & Survive lit nativement les poussées en fauteuil roulant (pushCount) et les pas dans Apple HealthKit à égalité 1:1 pour une survie polaire de 30 jours sur iPhone et Apple Watch." />
+  <meta property="og:url" content="https://wildstepapp.com/fr/wheelchair-fitness-game/" />
+  <meta property="og:image" content="https://wildstepapp.com/assets/camp.png" />
+
+  <link rel="stylesheet" href="../../assets/site-widgets.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wildstepapp.com/fr/wheelchair-fitness-game/#webpage",
+      "url": "https://wildstepapp.com/fr/wheelchair-fitness-game/",
+      "name": "Jeu iOS accessible en fauteuil roulant (Apple HealthKit) — WildStep",
+      "description": "WildStep : Move & Survive lit nativement les poussées en fauteuil roulant (pushCount) et les pas dans Apple HealthKit à égalité 1:1 pour une survie polaire de 30 jours sur iPhone et Apple Watch.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://wildstepapp.com/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://wildstepapp.com/#app",
+      "name": "WildStep: Move & Survive",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Survival / Fitness Walking Game",
+      "operatingSystem": "iOS 17.0 or later",
+      "inLanguage": [
+        "en",
+        "fr",
+        "zh-Hans"
+      ],
+      "downloadUrl": "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+      "sameAs": [
+        "https://apps.apple.com/us/app/wildstep-move-survive/id6844812600",
+        "https://wildstepapp.com/",
+        "https://www.producthunt.com/products/wildstep-move-survive",
+        "https://pauline-zhang-star.itch.io/wildstep-move-survive",
+        "https://www.youtube.com/@WildStep-Move"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wildstepapp.com/fr/wheelchair-fitness-game/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment activer le suivi des poussées pour WildStep ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans l’app Watch sur iPhone > Santé > Détails de santé, activez Fauteuil roulant, puis autorisez WildStep à lire les poussées dans Apple Santé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il activer une option spéciale dans le jeu ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. WildStep détecte et additionne automatiquement les poussées et les pas à chaque synchronisation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je jouer uniquement en intérieur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Sans aucun GPS, tous vos déplacements quotidiens en intérieur comptent à 100 %."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mes données de santé sont-elles envoyées sur un serveur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jamais. WildStep ne possède aucun serveur externe (étiquette App Store : Aucune donnée collectée)."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: rgba(20, 29, 41, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 112, 168, 0.25), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 85% 18%, rgba(245, 158, 11, 0.10), transparent 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fcd34d;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .lang-nav a { margin-left: 16px; font-size: 0.9rem; color: var(--muted); }
+    .lang-nav a.active { color: var(--text); font-weight: 600; }
+
+    .page-hero { padding: 52px 0 36px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f14;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); text-decoration: none; }
+
+    .section { padding: 46px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="../../fr/">WildStep : Move &amp; Survive</a>
+      <nav class="lang-nav" aria-label="Navigation">
+        <a href="../../fr/">Accueil</a>
+        <a href="../../pricing/">Tarifs</a>
+        <a href="../../wheelchair-fitness-game/">EN</a>
+        <a href="../../fr/wheelchair-fitness-game/" class="active">FR</a>
+        <a href="../../zh/wheelchair-fitness-game/">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <span class="hero-eyebrow">Accessibilité fauteuil roulant • Double voie HealthKit</span>
+        <h1>Un jeu de survie où les poussées en fauteuil roulant et les pas ont exactement la même valeur.</h1>
+        <p>La plupart des jeux d’activité ignorent les utilisateurs en fauteuil roulant. <strong>WildStep : Move &amp; Survive</strong> interroge nativement <code>pushCount</code> et <code>stepCount</code> dans Apple HealthKit : chaque poussée enregistrée par l’Apple Watch devient de l’énergie d’exploration polaire.</p>
+        <a class="cta-btn" href="https://apps.apple.com/app/id6844812600" target="_blank" rel="noopener">Télécharger sur l’App Store (Essai 7 jours)</a>
+      </section>
+
+      <div class="ws-callout">
+        <strong>Conçu dès le cœur du moteur :</strong> WildStep additionne <code>HKQuantityType(.pushCount)</code> et <code>HKQuantityType(.stepCount)</code> sur un pied d’égalité 1:1 — sans réglage caché, sans mode secondaire et sans classement séparé.
+      </div>
+
+      <section class="section">
+        <h2>Comment fonctionne la double voie Apple HealthKit</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Synchronisation Apple Watch 1:1</h3>
+            <p>Avec le mode Fauteuil roulant activé sur votre Apple Watch, vos poussées quotidiennes (hier et aujourd’hui) sont créditées automatiquement, même en cas de synchronisation différée.</p>
+          </div>
+          <div class="card">
+            <h3>Mêmes coûts d’exploration</h3>
+            <p>Abords du camp (500), Berge de gravier (1 500), Route forestière (3 000) et Forêt profonde (4 000) : toutes les recettes, chasses et médailles de 30 jours suivent le même équilibrage.</p>
+          </div>
+          <div class="card">
+            <h3>Aucun trajet GPS inaccessible</h3>
+            <p>Contrairement aux jeux sur carte qui placent des objectifs dans des escaliers ou sentiers impraticables, WildStep n’utilise aucun GPS : roulez chez vous, au bureau ou sur piste accessible.</p>
+          </div>
+          <div class="card">
+            <h3>Respect de la récupération</h3>
+            <p>Pour préserver vos épaules les jours de repos, les rituels de camp à zéro mouvement (feu, séchage du bois, ronde de nuit, radio polaire 20 h–21 h) maintiennent votre camp en vie sans pénalité.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Confort visuel &amp; confidentialité</h2>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Fonctionnalité</th>
+                <th>Implémentation dans WildStep</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Données HealthKit</strong></td>
+                <td>Lecture seule de <code>stepCount</code> et <code>pushCount</code> uniquement</td>
+              </tr>
+              <tr>
+                <td><strong>Accessibilité iOS</strong></td>
+                <td>Compatible Tailles de police dynamiques (Dynamic Type) et respecte l’option <strong>Réduire les animations</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Corvées de camp légères</strong></td>
+                <td>5 petites actions de camp (max 3/jour) comme déneiger l’abri ou repérer des traces (+18 % de butin alimentaire)</td>
+              </tr>
+              <tr>
+                <td><strong>Confidentialité totale</strong></td>
+                <td>Zéro serveur externe : vos données Apple Santé restent strictement sur votre iPhone</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Questions fréquentes</h2>
+        <div class="faq-item">
+          <h3>Comment activer le suivi des poussées pour WildStep ?</h3>
+          <p>Dans l’app Watch sur iPhone > Santé > Détails de santé, activez Fauteuil roulant, puis autorisez WildStep à lire les poussées dans Apple Santé.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Faut-il activer une option spéciale dans le jeu ?</h3>
+          <p>Non. WildStep détecte et additionne automatiquement les poussées et les pas à chaque synchronisation.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Puis-je jouer uniquement en intérieur ?</h3>
+          <p>Oui. Sans aucun GPS, tous vos déplacements quotidiens en intérieur comptent à 100 %.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Mes données de santé sont-elles envoyées sur un serveur ?</h3>
+          <p>Jamais. WildStep ne possède aucun serveur externe (étiquette App Store : Aucune donnée collectée).</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Guides thématiques & simulateur interactif</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="../../fr/loadout-simulator/">
+            <div>
+              <span class="hub-card-tag">Outil interactif</span>
+              <h3>Simulateur des 5 outils</h3>
+              <p>Testez les 14 équipements, le poids du sac et les défis Maître.</p>
+            </div>
+            <span class="hub-card-arrow">Ouvrir le simulateur →</span>
+          </a>
+          <a class="hub-card" href="../../fr/walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparatif</span>
+              <h3>Alternative à WalkScape</h3>
+              <p>Survie polaire hors ligne de 30 jours face au grind MMORPG en ligne.</p>
+            </div>
+            <span class="hub-card-arrow">Lire le comparatif →</span>
+          </a>
+          <a class="hub-card" href="../../fr/indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">Marche intérieure</span>
+              <h3>Jeu sans GPS (Walking Pad)</h3>
+              <p>Zéro GPS, zéro batterie gaspillée et bonus +25 % iPhone seul.</p>
+            </div>
+            <span class="hub-card-arrow">Guide intérieur →</span>
+          </a>
+          <a class="hub-card" href="../../fr/local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">Vie privée</span>
+              <h3>Architecture zéro serveur</h3>
+              <p>Traitement HealthKit 100 % local et synchronisation CloudKit privée.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’architecture →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2027 WildStep : Move &amp; Survive. | <a href="../../fr/">Accueil</a> | <a href="../../pricing/">Tarifs</a> | <a href="../../llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

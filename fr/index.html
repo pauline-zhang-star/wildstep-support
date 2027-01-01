@@ -195,6 +195,8 @@
       color: var(--muted); font-size: 0.88rem; text-align: center;
     }
   </style>
+  <link rel="stylesheet" href="../assets/site-widgets.css" />
+  <script src="../assets/loadout-simulator.js" defer></script>
 </head>
 <body>
   <div class="container">
@@ -204,6 +206,7 @@
         <a href="../">EN</a>
         <a href="./" class="active">FR</a>
         <a href="../zh/">中文</a>
+        <a href="./loadout-simulator/">Simulateur</a>
         <a href="../pricing/">Tarifs</a>
       </nav>
     </header>
@@ -319,6 +322,52 @@
             <h3>Double voie fauteuil &amp; zéro serveur</h3>
             <p>Les pas et les poussées en fauteuil roulant sont traités sur un pied d’égalité natif via Apple HealthKit. Sans serveur externe, sans compte, sans pub ni pistage, vos données de santé ne quittent jamais votre appareil (sauvegarde locale + synchronisation iCloud privée optionnelle).</p>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="simulator">
+        <h2>Simulateur interactif des 5 outils de départ</h2>
+        <p style="color: var(--muted); margin-bottom: 20px; max-width: 780px;">
+          Choisissez vos 5 équipements parmi les 14 outils officiels de bushcraft pour simuler le coût calorique du sac (+12 kcal/h par kg), la réserve d’eau, le déglaçage sous &minus;5 &deg;C et les défis Maître. <a href="./loadout-simulator/">Ouvrir la page dédiée &rarr;</a>
+        </p>
+        <div data-wildstep-loadout-sim data-lang="fr"></div>
+      </section>
+
+      <section class="section" id="guides">
+        <h2>Dossiers thématiques &amp; architecture</h2>
+        <div class="hub-links-grid">
+          <a class="hub-card" href="./walkscape-alternative/">
+            <div>
+              <span class="hub-card-tag">Comparatif</span>
+              <h3>Alternative à WalkScape</h3>
+              <p>Survie polaire hors ligne de 30 jours face au grind MMORPG en ligne et aux compteurs de séries.</p>
+            </div>
+            <span class="hub-card-arrow">Lire le comparatif &rarr;</span>
+          </a>
+          <a class="hub-card" href="./wheelchair-fitness-game/">
+            <div>
+              <span class="hub-card-tag">Accessibilité</span>
+              <h3>Double voie fauteuil HealthKit</h3>
+              <p>Intégration native 1:1 des poussées Apple Watch et des pas, sans obstacle GPS ni pression de série.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’accessibilité &rarr;</span>
+          </a>
+          <a class="hub-card" href="./indoor-walking-game-no-gps/">
+            <div>
+              <span class="hub-card-tag">Marche intérieure</span>
+              <h3>Tapis de marche &amp; course sans GPS</h3>
+              <p>Zéro batterie GPS gaspillée, compatible walking pad de bureau et bonus +25 % sur iPhone seul.</p>
+            </div>
+            <span class="hub-card-arrow">Guide intérieur &rarr;</span>
+          </a>
+          <a class="hub-card" href="./local-first-healthkit-privacy/">
+            <div>
+              <span class="hub-card-tag">Vie privée</span>
+              <h3>Architecture zéro serveur</h3>
+              <p>Étiquette App Store « Aucune donnée collectée » : HealthKit 100 % local et synchronisation CloudKit privée.</p>
+            </div>
+            <span class="hub-card-arrow">Voir l’architecture &rarr;</span>
+          </a>
         </div>
       </section>
 
