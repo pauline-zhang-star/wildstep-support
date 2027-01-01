@@ -1,0 +1,79 @@
+name: Submit updated URLs to IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-submit
+  cancel-in-progress: false
+
+jobs:
+  submit-indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Submit sitemap URLs to IndexNow
+        env:
+          INDEXNOW_HOST: wildstepapp.com
+          INDEXNOW_KEY: fbfb0e9929f146e4bf5cbf8dfabcdec9
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          host = os.environ["INDEXNOW_HOST"]
+          key = os.environ["INDEXNOW_KEY"]
+          key_location = f"https://{host}/{key}.txt"
+
+          tree = ET.parse("sitemap.xml")
+          root = tree.getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [loc.text.strip() for loc in root.findall("sm:url/sm:loc", ns) if loc.text]
+
+          if not urls:
+              print("No URLs found in sitemap.xml", file=sys.stderr)
+              sys.exit(1)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": urls,
+          }
+          data = json.dumps(payload).encode("utf-8")
+
+          print("Submitting URLs to IndexNow:")
+          for u in urls:
+              print(f"  - {u}")
+
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=data,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  print(f"IndexNow response status: {resp.status}")
+                  if resp.status not in (200, 202):
+                      sys.exit(1)
+          except urllib.error.HTTPError as e:
+              body = e.read().decode("utf-8", errors="replace")
+              print(f"IndexNow HTTP error {e.code}: {body}", file=sys.stderr)
+              sys.exit(1)
+          PY
